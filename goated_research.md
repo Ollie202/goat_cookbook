@@ -1,516 +1,559 @@
 ---
 name: goated-research
-description: Research hackathons and product opportunities before coding by extracting official requirements, sponsor intent, winner patterns, saturation, dependencies, buildability, and demoability so agents produce differentiated, feasible directions instead of generic brainstorms.
+description: Research hackathons and product opportunities before coding. Learn what the event rewards, what strong builders did well, what real users need, what the sponsor unlocks, what is already crowded, and what can actually be shipped and demonstrated in time.
 ---
 
 # Goated Research
 
-A reusable pre-build research system for hackathons, sponsor challenges, grants, and time-bounded product builds.
+A reusable research system for hackathons, sponsor challenges, grants, and short product builds.
 
-> **Do not begin with an idea. Begin with what the event rewards, what the sponsor wants proven, what users will care about, what has already been built, and what we can actually ship — then derive the idea.**
+> **Do not start from a blank page. Do not copy a winner. Build accumulated judgment.**
+
+The goal of research is not only to find an idea. It should make the builder better at spotting good problems, good demos, good scope, and good sponsor fit without always needing someone else's project as a template.
 
 Use the cookbook in this order:
 
 ```text
 goated_research.md   → What is worth building, and why?
 goated_foundation.md → How do we structure and execute it?
-goated_benchmark.md  → How strong is the working product, and what should improve?
+goated_benchmark.md  → How strong is the working product?
 ```
-
-This file does **not** prescribe one winning architecture. A simple consumer experience can be the right answer; so can a deep infrastructure primitive. **Complexity must be earned by the rubric, user problem, or core mechanism.**
 
 ---
 
-# 1. What good research must answer
+# 1. Never start from scratch
 
-Before serious implementation, a fresh agent should know:
+Before brainstorming, inspect what already exists:
 
-- the real rules, build period, deliverables, disqualifiers, and judging criteria;
-- what the sponsor is actually trying to prove, grow, or get builders to adopt;
-- what relevant winners and prior projects already did;
-- which categories are crowded or obvious, and where negative space exists;
-- who the target user is and the specific moment in which the product matters;
-- which sponsor capabilities can be naturally load-bearing;
-- whether a solo builder can finish the core in time;
-- which APIs, data, credits, testnets, hardware, accounts, or approvals can kill the idea;
-- what the real end-to-end demo looks like;
-- what must be de-risked before a large codebase exists.
+- official event rules and track requirements;
+- sponsor docs, products, SDKs, APIs, examples, and recent launches;
+- previous research already done for the current build;
+- relevant winner research from similar events;
+- lessons already stored in the cookbook;
+- known builder limits: time, budget, geography, accounts, hardware, and skill level.
 
-If research ends with twenty vague ideas and no recommendation, it failed.
+Old research is a **starting advantage**, not a product template.
+
+Do not repeat the same research just because a new chat or agent session started. First ask: **what do we already know, what has changed, and what is still unknown?**
 
 ---
 
-# 2. Research rules
+# 2. Research must teach, not just recommend
 
-## Evidence before ideation
+When studying a winner or strong existing build, do not only say what they made.
 
-Do not brainstorm from the hackathon title alone. First inspect the event, sponsor, ecosystem, winners, and constraints.
-
-These are common defaults, not forbidden categories:
+Explain it in very simple English:
 
 ```text
-generic chatbot / generic AI agent
-generic trading bot / prediction market
-generic DeFi aggregator / NFT marketplace
-generic dashboard / social feed / data visualizer
+What did they build?
+What real problem did it solve?
+Who had that problem?
+What did the demo actually show?
+Why did the sponsor technology matter?
+Why did it likely score well?
+What did they do better than an average submission?
+What is the reusable lesson?
+What part should NOT be copied?
 ```
 
-A common category is fine only when it has a specific wedge in mechanism, workflow, UX, distribution, economics, timing, or sponsor-native capability.
+If the reason they won is not officially stated, say **LIKELY REASON** instead of pretending it is fact.
 
-Do not assume:
+The user should finish winner research understanding the builder's thinking, not memorizing the builder's product.
 
-```text
-Web3 = DeFi protocol
-AI = multi-agent system
-sports = prediction market
-agent hackathon = chatbot with tools
-storage = upload a file
-hardware = biggest possible model stack
-```
+### Good winner lesson
 
-## Copy principles, not products
+> They picked one painful job, made the sponsor technology necessary to finish it, and showed the result happen live. The lesson is to make the sponsor part of the user's outcome, not a logo in the architecture.
 
-From winners, extract **problem framing, core mechanic, sponsor fit, demo, measurement, and scope discipline**. Do not transplant domain-specific architecture into unrelated builds.
+### Bad winner lesson
 
-## Mark confidence
-
-```text
-FACT      — directly supported by an authoritative source or working artifact
-INFERENCE — conclusion drawn from facts; not judge testimony
-IDEA      — proposed direction
-UNKNOWN   — unresolved information
-BLOCKER   — unresolved fact capable of killing qualification or the demo
-```
-
-## Completion beats fantasy
-
-Prefer a narrow, real vertical slice over a giant roadmap. Research should prevent discovering late that the critical API is private, the faucet is dead, the data is unavailable, the model is unaffordable, or the core cannot be demonstrated.
+> They built X, so we should build X too.
 
 ---
 
-# 3. Source hierarchy
+# 3. Use simple English by default
 
-Prefer, in order:
+Research is useless if it sounds intelligent but is hard to understand.
 
-1. official rules, challenge page, rubric, eligibility terms;
-2. official sponsor docs, SDKs, starter repos, FAQs, blog/forum updates;
-3. official winner announcement or judge/organizer postmortem;
-4. winner submission, source repo, README, demo, tests, benchmarks, evidence;
-5. sponsor engineers, public support threads, GitHub issues/discussions;
-6. high-quality third-party analysis;
-7. social mirrors/search snippets only when originals are inaccessible, clearly labelled.
+Rules:
 
-For technical claims, inspect the actual docs/SDK/repository. For winners, a congratulatory post is only the entry point: inspect the build whenever possible.
+- use normal words first;
+- explain technical terms the first time they matter;
+- prefer short sentences;
+- explain **what, where, why, and what happens next**;
+- do not hide weak thinking behind jargon;
+- diagrams should make the flow easier, not more impressive-looking;
+- if a sentence can be simpler without losing meaning, simplify it.
+
+Technical depth is welcome when needed, but the main explanation should still be readable by someone learning the space.
 
 ---
 
-# 4. Hackathon Truth Sheet
+# 4. Hackathon truth comes first
 
-Resolve this before serious ideation:
+Before serious ideation, verify:
 
 ```text
-Hackathon / organizer / sponsors
-Dates + actual build period + time remaining
+Organizer and sponsors
+Track requirements
+Deadline and actual time remaining
 Solo/team rules
 Prize structure
-Tracks
-Required technology / network / hardware
+Judging criteria, if published
+Required technology
 Required deliverables
-Demo format / recommended or maximum length
-Judging criteria + weights
-Usage / transaction / onchain requirements
+Demo/video requirements
 Existing-project rules
-Social/community requirements
-Geographic/KYC restrictions if relevant
-Disqualifiers
-Free credits / hardware / faucet / testnet
+Geographic restrictions
+KYC/account restrictions
+Build-period rules
 Submission method
+Disqualifiers
+Available testnet, sandbox, credits, or free tier
 ```
 
-Source every consequential item.
+Geography, KYC, unavailable accounts, waitlists, dead testnets, or private APIs are **hard constraints**, not details to discover after coding.
 
-Then write one explicit inference:
-
-> **To win this event, a project most likely needs to demonstrate __________.**
-
----
-
-# 5. Extract the sponsor thesis
-
-The rules say what is allowed. Sponsor behavior often reveals what matters.
-
-Research:
-
-- the product/infrastructure the sponsor is currently pushing;
-- new SDKs, protocols, chains, models, hardware, marketplaces, or APIs they want adopted;
-- capabilities their docs/blogs repeat: speed, privacy, transactions, interoperability, durability, local inference, agent autonomy, etc.;
-- usage they can actually measure: transactions, API calls, users, uploaded data, marketplace listings, revenue, performance;
-- common platform friction and what the sponsor already solves;
-- free credits/testnets/hardware and realistic developer access.
-
-Key question:
-
-> **What successful demo would make the sponsor say, “This is a strong reason our technology should exist or be used”?**
-
-Sponsor-native does not mean using every feature. Use what materially strengthens the product.
-
----
-
-# 6. Winner archaeology + saturation
-
-Study roughly 3–10 relevant winners when enough evidence exists: same event first, then prior seasons and comparable sponsor/category events.
-
-Capture only:
-
-| Field | What to learn |
-|---|---|
-| Placement | Is the result officially verified? |
-| Product + user | What did it do, for whom? |
-| Core mechanic | What made it more than the obvious version? |
-| Sponsor fit | Why did the platform matter? |
-| Demo | What could judges visibly see happen? |
-| Evidence | What measurable/inspectable result existed? |
-| Scope | What was genuinely necessary? |
-| Likely rubric fit | Which scored dimensions did it attack? Mark inference. |
-| Reusable lesson | What transfers to unrelated builds? |
-| Do not copy | What was domain-specific? |
-
-Then find negative space:
-
-- repeated/crowded categories;
-- ignored users or workflows;
-- underused sponsor primitives;
-- awkward experiences around otherwise-good infrastructure;
-- things newly possible because the ecosystem changed;
-- ideas that winners validate but did not fully explore.
-
-Never reason: **winner used X → we need X**.
-
----
-
-# 7. Generate opportunities across different shapes
-
-Force diversity before ranking so every brainstorm does not collapse into DeFi, infrastructure, or agents.
+Mark important findings as:
 
 ```text
-USERS
-consumer/fan · creator · operator/business · developer · community
-trader/participant · agent · agent developer · institution
-
-VERBS
-create · watch · play · coordinate · pay · trade · verify · learn
-choose · automate · recover · share · compete
-
-TIMING
-before live event · during live event · after event
-recurring workflow · urgent one-shot · background autonomous workflow
-
-PRODUCT SHAPES
-delightful consumer app · social/multiplayer · game/competition
-vertical workflow · developer tool · infrastructure primitive
-marketplace/coordination · agent-native service · creative tool
-
-SPONSOR PRIMITIVES
-compute · storage/data · payment/settlement · identity/reputation
-memory/provenance · market/liquidity · orchestration · interoperability
-security/verification
+FACT      — directly supported
+INFERENCE — reasoned conclusion
+UNKNOWN   — unresolved
+BLOCKER   — could kill the build or demo
 ```
 
-A serious idea slate should normally include **at least three product shapes** before selection.
+Then answer one sentence:
 
-For each opportunity, answer:
-
-> **Who is doing what, at what moment, and what fails or remains painful without us?**
-
-If this cannot be made specific, the idea is not ready.
+> **To win this event, a project most likely needs to prove __________.**
 
 ---
 
-# 8. Buildability + dependency gate
+# 5. Understand what the sponsor wants
 
-Our low-friction default stack, when compatible:
+Research what the sponsor is actively trying to make developers use or prove.
 
-```text
-Vercel   → frontend / web
-Railway  → APIs, workers, persistent backend processes
-Supabase → Postgres, auth, storage/realtime only when needed
-GitHub   → source, CI, issues/PRs, evidence
-```
+Look for:
 
-Do not add Redis, Kafka, Kubernetes, vector databases, multiple chains, or many model providers unless they earn their existence.
-
-Prefer official sponsor SDKs/testnets, public/free APIs, sponsor credits, generous free tiers, and open data. Identify material external spend before selecting the idea.
-
-For every critical dependency ask:
-
-```text
-Can we access it now?
-Does it require approval/waitlist?
-Is a sandbox/testnet/faucet available?
-Can we make one real call today?
-Is the SDK current and documented?
-What are free-tier/rate-limit/demo costs?
-Does it require unavailable paid hardware?
-Is the needed data actually accessible and licensed?
-Will auth/CORS/region constraints affect deployment?
-Can it run in the judging environment?
-What happens if it fails during the demo?
-```
-
-The core sponsor integration must be real. Non-core dependencies may have honest deterministic fallbacks when useful.
-
-### Kill / pivot early when
-
-- the central API/hardware/network cannot be accessed or proven in time;
-- the demo depends on expensive/unavailable data or manual approval;
-- the idea becomes interesting only after features we cannot finish;
-- sponsor integration remains decorative;
-- the real-world value cannot be shown in a short end-to-end demo;
-- operational surface is clearly too large for the deadline.
-
-A killed idea is cheaper than a half-built submission.
-
----
-
-# 9. Demo-first idea test
-
-Before selecting a direction, write the demo in plain English.
-
-```text
-0–10s   real situation / user problem
-10–25s  real input
-25–50s  core mechanic + sponsor/platform interaction
-50–70s  consequential output/action
-70–90s  visible result: transaction, artifact, saved work, recovered failure,
-        better experience, measurable outcome, or evidence
-```
-
-The arc must fit the product. A fun consumer app does not need a security failure demo; verification infrastructure probably does.
+- newly launched products or APIs;
+- repeated themes in docs and announcements;
+- features the sponsor highlights as important;
+- actions the sponsor can visibly measure;
+- problems the platform is specifically designed to remove;
+- examples the sponsor already gives builders;
+- underused features that could unlock a better user workflow.
 
 Ask:
 
-- what one screenshot or 10-second clip explains why this is interesting?
-- can the product produce it for real?
-- can judges understand the use case without an architecture lecture?
-- does sponsor technology visibly matter?
+> **What demo would make the sponsor say, “This is a strong reason our technology should exist”?**
 
-If the best moment only exists in the roadmap, the idea is weak.
+Sponsor-native does not mean using every sponsor product. One load-bearing integration is better than five decorative ones.
 
 ---
 
-# 10. Calibrate complexity: reference patterns
+# 6. Study winners for patterns, not products
 
-These are reminders that different rubrics reward different product shapes.
+Study roughly 3–10 relevant winners or strong submissions when enough evidence exists.
 
-## X Cup — consumer/market-first
+Prefer:
 
-The World Cup-themed X Cup allowed prediction, trading, social, NFT, GameFi, and AI-agent products, while judging differentiation, market potential, completion/demonstrability, and onchain verifiability.
+1. same event or same track;
+2. previous seasons;
+3. similar sponsor technology;
+4. similar type of user or workflow;
+5. similar short build period.
 
-Winners were varied:
-
-- **Billion Live — 1st:** livestream/social trading with one-tap copy actions inside the stream;
-- **ShieldSuite — 2nd:** yield-backed player speculation plus AI trading;
-- **WorldXI — 2nd:** onchain fantasy squad with real-match scoring;
-- **Choice Market — 3rd:** turns trending topics/debates into tradeable markets;
-- **CupFolio — 3rd:** AI-managed World Cup prediction portfolio;
-- **Polygoal — 3rd:** World Cup prediction market with onchain settlement.
-
-Lesson:
-
-> **When market potential, engagement, creativity, and completion matter, a sticky consumer loop can beat a technically heavier protocol. Technical complexity is not product strength.**
-
-Reference: `https://web3.okx.com/xlayer/build-x-hackathon/xcup`
-
-## Rivet — deep vertical workflow
-
-Rivet won AMD's multimodal track with a local ad workflow: Radeon/ROCm handled the real multimodal workload; protected assets stayed outside generative authority; outputs were audited before export; performance and reproducibility were measured.
-
-Lesson:
-
-> **When functional completeness and platform performance are central, go deep on one workflow and make the sponsor technology visibly responsible for the result.**
-
-References: `https://github.com/damishafe/Rivet` · `https://github.com/AMD-DEV-CONTEST/Radeon-hackathon-2026-07/pull/237`
-
-## TakeGraph — infrastructure as product
-
-TakeGraph treated generative media as a dependency graph with selective rebuilds, provider recovery, content-addressed Backblaze B2 storage, and re-verifiable releases — appropriate for a challenge emphasizing production readiness, storage/orchestration, and generative media infrastructure.
-
-Lesson:
-
-> **Infrastructure is a strong bet when the sponsor/rubric explicitly rewards reliability, orchestration, storage, performance, or developer primitives. It is not the default for every hackathon.**
-
-References: `https://github.com/Enoch208/takegraph` · `https://backblaze-generative-media.devpost.com/`
-
-## Agent-economy pattern
-
-Do not stop at “agent that performs task X.” Research what becomes necessary when software can operate, pay, coordinate, own state, hire services, build reputation, or make decisions autonomously:
+For each one, write a short learning card:
 
 ```text
-payments · budgets/credit · reputation · identity · memory
-coordination · permissions · discovery · settlement · accountability · recovery
+BUILD
+One sentence describing what happened.
+
+PROBLEM
+The real pain it addressed.
+
+DEMO
+The visible moment judges could understand.
+
+WHY IT LIKELY WON
+Tie this to the rubric, sponsor goals, completion, novelty, usefulness, or proof.
+
+WHAT THEY DID WELL
+The strongest product/build decision.
+
+REUSABLE LESSON
+A principle we can carry into unrelated builds.
+
+DO NOT COPY
+The domain-specific product, branding, or implementation that should stay theirs.
 ```
 
-Lesson:
-
-> **Ask what new primitive or workflow autonomy creates, then check whether the hackathon actually rewards that depth.**
-
-The examples are reference points, not products to copy.
+After studying several, summarize the repeated patterns. Those patterns are more valuable than any single winner.
 
 ---
 
-# 11. Produce five serious concepts, then rank them
+# 7. Build the builder's intuition
 
-Generate roughly **five serious concepts**, not thirty filler ideas. Each must include:
+After winner research, always add a short section called:
+
+## What this teaches us
+
+It should contain 3–7 plain-English principles such as:
+
+- strong demos show a real state change, not just a dashboard;
+- one painful workflow can beat a broad platform;
+- a sponsor integration is strongest when removing it breaks the product;
+- judges can understand a concrete user problem faster than an architecture story;
+- real proof beats a large roadmap;
+- a narrow finished product often beats a clever unfinished one.
+
+Do not make these generic motivational quotes. Each lesson must come from evidence in the research.
+
+The purpose is to improve future judgment so ideation gets better over time.
+
+---
+
+# 8. Look for real-world jobs, not technology demos
+
+Before accepting an idea, answer:
 
 ```text
-Working name
-Target user + specific real-world moment
-One-sentence crux
-Core mechanic
-Natural sponsor/platform role
-Why it is not the generic version
-60–90 second demo
-Minimum complete vertical slice
-Required APIs/SDKs/data/testnet/models
-Likely cost
-Biggest blocker
-Explicit non-goals
-Why it could score against the actual rubric
+WHO has the problem?
+WHAT are they trying to get done?
+WHAT is painful, slow, expensive, risky, or repetitive today?
+WHAT do they currently do instead?
+WHY is this worth automating or improving?
+WHAT visible result proves the problem was solved?
+WHY does this sponsor make the result easier or newly possible?
 ```
 
-At least one concept should normally be simpler than the first instinct, and the slate should span multiple product shapes when the event permits.
+A weak idea often starts with:
 
-Research-stage scoring is 1–5, not the `goated_benchmark.md` 100-point score:
+> “What can we do with this API?”
+
+A stronger idea often starts with:
+
+> “Who already has a painful job that this API can finally make much easier?”
+
+### Real-world problem filter
+
+An idea gets stronger when several are true:
+
+- the task already happens in real life;
+- somebody currently spends time, money, attention, or trust doing it;
+- failure has a visible cost;
+- the product completes an action, not only gives advice;
+- the end result can be shown in under 90 seconds;
+- the sponsor technology is naturally part of completing the job.
+
+Do not force every project into finance, agents, DeFi, infrastructure, or dashboards just because the sponsor lives in that ecosystem.
+
+---
+
+# 9. Find negative space
+
+Research what is already crowded.
+
+Look for repeated submissions such as:
+
+```text
+generic chatbot
+generic trading agent
+signal bot
+portfolio dashboard
+risk score
+prediction market clone
+AI wrapper around one API call
+generic analytics dashboard
+```
+
+A common category is not automatically bad. It needs a sharp difference in:
+
+- user;
+- moment;
+- workflow;
+- mechanism;
+- distribution;
+- business model;
+- data advantage;
+- sponsor-native capability;
+- demo.
+
+Ask:
+
+> **What useful job is everyone ignoring because they are busy building the obvious thing?**
+
+---
+
+# 10. Generate ideas from lessons, not copies
+
+After research, combine reusable principles with unmet problems.
+
+Do not transform:
+
+```text
+Winner built invoice agent → build another invoice agent
+```
+
+Instead transform:
+
+```text
+Lesson: agent finishes a real business workflow
++
+Lesson: payment is the visible proof
++
+Unserved problem: another workflow with painful manual settlement
++
+Sponsor capability: programmatic payment
+=
+new direction
+```
+
+Useful idea lenses:
+
+```text
+USERS
+consumer · household · creator · freelancer · small business · operator
+developer · community · institution · agent
+
+JOBS
+pay · collect · verify · schedule · compare · buy · sell · reimburse
+coordinate · monitor · recover · approve · deliver · settle · report
+
+MOMENTS
+recurring chore · urgent one-shot · before purchase · after delivery
+monthly payment · failure/recovery · handoff · approval · deadline
+
+PRODUCT SHAPES
+consumer utility · vertical workflow · automation · marketplace
+developer tool · infrastructure primitive · agent-native service
+```
+
+Generate **3–5 serious directions**, not 30 filler ideas.
+
+---
+
+# 11. Demo first
+
+Before selecting an idea, describe the demo in plain English.
+
+A strong demo usually has:
+
+```text
+1. Real situation
+2. Real input
+3. Product makes a meaningful decision or action
+4. Sponsor technology does something necessary
+5. Visible result
+```
+
+Example shape:
+
+```text
+User gives task
+→ system understands it
+→ system uses sponsor capability
+→ something real changes
+→ result is verified
+```
+
+Ask:
+
+- can a judge understand the problem in 10 seconds?
+- is there one memorable moment?
+- does something actually happen?
+- can we prove it happened?
+- can the whole path be shown in 60–90 seconds?
+
+If the impressive part exists only in the roadmap, the idea is weak.
+
+---
+
+# 12. Time and complexity are first-class constraints
+
+The shorter the deadline, the more aggressively scope must shrink.
+
+For a very short build, prefer:
+
+```text
+one core user
+one main workflow
+one killer demo
+one or two essential integrations
+one real success path
+one important failure path
+```
+
+Avoid adding infrastructure because it sounds professional.
+
+Every extra service, chain, model, contract, database, queue, or agent must answer:
+
+> **What user value, demo value, or rubric value does this buy us today?**
+
+If the answer is weak, remove it.
+
+---
+
+# 13. Dependency check before coding
+
+For every required external dependency ask:
+
+```text
+Can we access it from the builder's location?
+Does it require KYC?
+Does it require a special account?
+Does it require approval or a waitlist?
+Can we test it right now?
+Is there a sandbox/testnet?
+What does it cost?
+What permissions are needed?
+Can the exact action needed for the demo be performed?
+What happens if it fails during the demo?
+```
+
+A beautiful idea that the builder cannot access is not the right deadline bet.
+
+Kill or pivot early when the core dependency is unavailable.
+
+---
+
+# 14. Rank ideas by risk-adjusted strength
+
+For each serious direction, score 1–5:
 
 | Dimension | Question |
 |---|---|
-| Rubric leverage | Does it attack high-value criteria? |
-| Sponsor fit | Is sponsor tech naturally important? |
-| User clarity | Is the real use case immediately understandable? |
-| Differentiation | Is there a concrete wedge? |
-| Buildability | Can a solo builder finish the core? |
-| Demo potency | Can the value be shown quickly and for real? |
-| Dependency safety | Are APIs/data/credits/hardware accessible and affordable? |
+| Real problem | Does somebody clearly need this? |
+| User clarity | Can the user and job be explained in one sentence? |
+| Sponsor fit | Is sponsor technology necessary? |
+| Differentiation | Is the wedge concrete? |
+| Buildability | Can the core be finished in time? |
+| Demo strength | Can the value be shown for real? |
+| Access safety | Can we actually use every critical dependency? |
+| Rubric leverage | Does it attack what judges care about? |
 
 Also record:
 
 ```text
-Fatal blocker? YES / NO
-Complexity tax: LOW / MEDIUM / HIGH
+Fatal blocker: YES / NO
+Complexity: LOW / MEDIUM / HIGH
 ```
 
-Complexity is not a bonus. Every extra service, chain, model, contract, agent, or queue must buy user value, rubric leverage, or demo value.
+Do not call all ideas good. Pick the strongest risk-adjusted bet.
 
 ---
 
-# 12. P0 de-risking before serious coding
+# 15. P0 checks before a full build
 
-After choosing a direction, immediately prove the riskiest assumptions:
+Before building the whole product, prove the riskiest assumption with the smallest experiment possible.
 
-- make the smallest real SDK/API call;
-- deploy/read a tiny test contract;
-- verify faucet/credits/hardware access;
-- run the required model;
-- fetch the real data;
-- perform one sponsor-native transaction;
-- test auth/CORS from the intended environment;
-- prove the hardest transformation with a fixture;
-- confirm the intended demo can actually capture the result.
+Examples:
 
-Do not polish the UI before testing what can kill the project.
+- make one real API call;
+- authenticate successfully;
+- execute one sandbox transaction;
+- read one real data source;
+- deploy one tiny contract;
+- prove one document/model transformation;
+- test the required account permissions;
+- prove the builder's region can access the required service.
 
-Once P0 survives, use `goated_foundation.md` for milestones and execution.
+Only after the dangerous assumption survives should serious implementation begin.
 
 ---
 
-# 13. Agent output contract
+# 16. Do not overcomplicate the repository
 
-When asked:
+Research should not produce a forest of files.
+
+When the user decides to build, hand off only the information needed to execute.
+
+For a short hackathon, a strong minimum is often:
 
 ```text
-Research what we can build for <hackathon> using goated_research.md.
+README.md          → what / why / demo / setup
+AGENTS.md          → how coding agents should work
+PROJECT_STATE.md   → what works right now / blockers / next step
+current-sprint.md  → the small list of work that matters now
 ```
 
-Return:
+Add architecture, security, research, decisions, or testing files only when they carry information that would otherwise be lost or cause mistakes.
+
+**The repo is for building the product, not proving that we know project-management vocabulary.**
+
+Notion or another human dashboard may track the high-level project. GitHub should remain the technical source of truth without becoming documentation theatre.
+
+---
+
+# 17. Output contract
+
+When asked to research what to build, return this shape in simple English:
 
 ```markdown
-# Hackathon Research
+# What the hackathon actually wants
+Rules, deadline, track, sponsor requirements, restrictions, judging criteria.
 
-## Verified Hackathon Truth
-Rules, dates, deliverables, rubric, constraints, required tech, build period — cited.
+# What the sponsor is trying to prove
+Plain-English explanation.
 
-## Sponsor Thesis
-What the sponsor appears to want demonstrated/adopted. Separate FACT from INFERENCE.
+# What strong builders did
+3–10 short learning cards:
+- what they built
+- real problem
+- demo
+- why it likely won
+- what they did well
+- reusable lesson
+- what not to copy
 
-## Winner + Prior-Art Archaeology
-Relevant builds, core mechanics, sponsor fit, demos, and reusable lessons.
+# What this teaches us
+3–7 evidence-based builder lessons.
 
-## Saturated / Weak Default Zones
-Likely common submissions and what would make those categories non-generic.
+# What is already crowded
+Obvious/common submissions and why they are weak unless differentiated.
 
-## Opportunity Map
-Underserved users, moments, product shapes, and sponsor primitives.
+# Real problems worth exploring
+Problem spaces and ignored workflows, not copied products.
 
-## Build Constraints + Dependency Reality
-APIs, SDKs, data, hardware, testnets, credits, cost, approvals, blockers.
+# 3–5 serious directions
+For each:
+- who it is for
+- real problem
+- what happens
+- sponsor role
+- why it is different
+- 60–90 second demo
+- what we need to plug into and why
+- biggest blocker
+- time/complexity
 
-## Five Serious Concepts
-User, crux, mechanic, sponsor fit, differentiation, MVP, dependencies,
-cost, demo, non-goals, rubric fit.
+# Best direction
+Pick one and explain why.
 
-## Top Three Comparison
-1–5 research-stage scores + fatal blockers + complexity tax.
+# What could kill it
+Region, KYC, APIs, accounts, data, cost, time, or demo risk.
 
-## Recommended Direction
-One primary recommendation, why it is the best risk-adjusted bet,
-and what evidence would make us abandon it.
-
-## P0 De-risking Checks
-Smallest real experiments before serious implementation.
+# First test before coding
+The smallest real experiment that proves the idea is viable.
 ```
 
-Do not conclude that every idea is equally good. Make a recommendation.
+Do not start a repository unless the user asks.
 
-Do not start a full repository/build unless the user asks to proceed.
+Do not turn research into a wall of buzzwords.
 
----
+Do not give a list of winners without explaining what the builder should learn from them.
 
-# 14. Stop research before it becomes bloat
-
-Stop the initial pass when we know:
-
-- the consequential rules/disqualifiers;
-- the sponsor thesis;
-- what relevant winners actually did;
-- obvious crowded categories;
-- at least three credible opportunity directions;
-- the best risk-adjusted direction;
-- whether its critical dependencies are accessible enough for a P0 spike.
-
-Then test the riskiest assumption. Return to research when new evidence changes the decision.
-
-This global file stores **method and durable cross-hackathon signal**, not every project ever researched. Detailed event research belongs in the target project's `research/` docs.
-
-When a new winner teaches something:
-
-```text
-new opportunity/research lesson    → refine goated_research.md
-project organization/execution     → goated_foundation.md
-working-product quality/pressure   → goated_benchmark.md
-```
-
-Only change the global file when the new lesson is genuinely durable.
-
-> **Accumulate starting advantage, not context bloat.**
+Do not use winners as idea templates.
 
 ---
 
 # Invocation examples
 
 ```text
-Research what we can build for this hackathon using goated_research.md from goat_cookbook. Start from the official rules, sponsor intent, winners, ecosystem, and dependency reality — not generic ideation. Give me five serious concepts, compare the top three, and recommend the strongest one.
+Use goated_research.md for this hackathon. Do not start from scratch: use previous relevant research and cookbook lessons first, then verify what changed. Study comparable winners to teach me what they did well and why they likely won, not so we can copy them. Explain everything in simple English. Find real-world problems, check sponsor fit, restrictions, access, buildability, and demoability, then give me 3–5 serious directions and pick the strongest one.
 ```
 
 ```text
-Use goated_research.md to pressure-test this idea before we build it. Verify the critical APIs/testnet/data/credits, show me the 90-second real demo, identify what can kill the project, and recommend continue or pivot.
+Use goated_research.md to pressure-test this idea. Tell me the real user problem, what we plug into and why, whether the builder can actually access every dependency, the exact 60–90 second demo, what already exists, what lesson we can borrow without copying, and the smallest test we should run before building.
 ```
+
+> **Research should compound into better judgment. The goal is not to need more examples forever; the goal is to learn how to see what makes a strong build.**
