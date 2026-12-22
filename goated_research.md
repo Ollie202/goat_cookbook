@@ -34,7 +34,9 @@ Before brainstorming, inspect what already exists:
 
 Old research is a **starting advantage**, not a product template.
 
-Do not repeat the same research just because a new chat or agent session started. First ask: **what do we already know, what has changed, and what is still unknown?**
+Every new hackathon research task starts with fresh live research (not model recall): verify rules, current sponsor documentation/releases, existing products/repos, recent entries and winners. Prefer the last 30–90 days and the last 12 months where evidence exists; use older sources when relevant and explain why. Date and link material evidence. Reuse prior findings for context, not as a substitute for checking what changed.
+
+Do not repeat settled research unnecessarily. First ask: **what do we already know, what has changed, and what is still unknown?**
 
 ---
 
@@ -148,6 +150,19 @@ Ask:
 
 Sponsor-native does not mean using every sponsor product. One load-bearing integration is better than five decorative ones.
 
+## Primitive and data anatomy (mandatory before naming products)
+
+Inspect the actual API schemas, SDK interfaces, protocol capabilities, data semantics, and sample outputs. For the most promising 3–5 primitives record:
+
+- exact input/output or enforceable behavior, with a source;
+- what difficult work the sponsor has already done for us;
+- what raw information or guarantee is available but not yet a useful answer;
+- what can be joined, compared, measured, reconciled, proven, prevented, or recovered using it;
+- what remains unavailable, uncertain, inferred, stale, or expensive;
+- what small experiment establishes access and correctness.
+
+Find the intersection between a newly available capability and an actual neglected problem. Do not merely brainstorm product categories from sponsor marketing, or require unnecessary infrastructure when an upstream service already solves it.
+
 ---
 
 # 6. Study winners for patterns, not products
@@ -186,6 +201,8 @@ A principle we can carry into unrelated builds.
 DO NOT COPY
 The domain-specific product, branding, or implementation that should stay theirs.
 ```
+
+When a public repo exists, inspect the core implementation, not just the README: identify inputs, transformation, rules, exclusions, outputs, tests and real integration versus claims. Give the repo/commit and distinguish code inspected from software executed. Identify the exact insight that produced new user value from the sponsor's raw capability, and separate it from the product's domain and branding.
 
 After studying several, summarize the repeated patterns. Those patterns are more valuable than any single winner.
 
@@ -328,7 +345,25 @@ consumer utility · vertical workflow · automation · marketplace
 developer tool · infrastructure primitive · agent-native service
 ```
 
-Generate **3–5 serious directions**, not 30 filler ideas.
+## Insight-first ideation (required)
+
+For every shortlisted direction, articulate the overlooked question **before** describing the app. Ask what a user wrongly assumes, cannot calculate reliably, cannot verify, cannot enforce, or cannot recover today. Look at the actual available data/guarantees and find a missing transformation—not a new skin for existing functionality.
+
+```text
+Common assumption or broken workflow
+→ specific counterexample / missing information
+→ exact sponsor primitive or data field that makes a solution possible
+→ our non-obvious mechanism (algorithm, invariant, comparison, or state transition)
+→ a new answer or action that was previously difficult
+→ concrete observable consequence for a real user
+→ evidence, limitation and smallest falsification test
+```
+
+Try contrasting lenses: hidden dependencies, redundancy, mismatched representations, time/order, thresholds, failure recovery, independent evidence, incentives and incorrect aggregation. These are prompts, not mandatory features or a requirement to build an analytics product. Borrow reasoning patterns, never the winner's problem, mechanism, or branding wholesale.
+
+**Rejection gate.** Discard an idea if the sponsor's standard product or a basic API wrapper already does the core job; if changing the label or audience is the only novelty; if a comparable product already implements the same mechanism without a meaningful unresolved gap; or if its novelty relies on speculative claims, unavailable data, or a polished UI. Search competitors by mechanism and workflow, not just project name, including recent hackathon submissions and GitHub. Identify the nearest alternative, compare precise behavior, and state what is genuinely uncertain. Do not claim global novelty from a few searches.
+
+Generate **3–5 serious directions**, not 30 filler ideas. Record rejected directions and the reason briefly; if none pass the gate, report the missing evidence and research further rather than padding the list.
 
 ---
 
@@ -520,7 +555,10 @@ For each:
 - real problem
 - what happens
 - sponsor role
-- why it is different
+- the overlooked question or counterexample
+- exact new mechanism, its input/output, and what sponsor removal breaks
+- nearest existing alternative, source, and concrete difference
+- what evidence would disprove the thesis; limits and uncertainty
 - 60–90 second demo
 - what we need to plug into and why
 - biggest blocker
