@@ -72,6 +72,8 @@ Prefer **mechanism-level differentiation** over feature-count differentiation:
 
 Do not copy a winner's mechanism unless the underlying problem genuinely requires it.
 
+Require a concrete before/after counterexample: same input, obvious alternative's result, our mechanism's result, and why the difference matters. Name the closest existing implementation and the exact unmet behavior. For data-driven products, a new useful relationship or derived measurement may be the entire differentiator; a state-changing transaction is not compulsory. If the evidence cannot establish the difference, do not award novelty for a clever pitch.
+
 ---
 
 # 3. Treat the rubric as a product requirement
@@ -308,6 +310,8 @@ checked-in command + fixture + environment + raw result + summary + caveats
 
 Never fabricate precision or cherry-pick a deliberately weak baseline.
 
+When a claim is derived from observational or historical data, document the population/window, units, eligibility, missing data, duplicates, ties, confounders and coverage as relevant. Separate observation from causation or attribution (earlier does not prove copied). Avoid hindsight leakage: distinguish retrospective exploration from forward evaluation, and disclose when evidence is incomplete. A metric is optional when an independently verifiable before/after or enforced invariant better proves the thesis.
+
 ---
 
 # 12. Engineer the demo before the final day
@@ -448,6 +452,14 @@ Reusable lessons:
 - unsafe model conclusions are intentionally demonstrated and blocked.
 
 > **The strongest agent demos often prove what the agent is prevented from doing, not only what it can do.**
+
+## Trellis — new intelligence from a sponsor's existing structured data
+
+Source: [Timidan/trellis, inspected Dec 22, 2026](https://github.com/Timidan/trellis/tree/bbf6410b97072ff6bd64b332f60518dcdbff9d8a). Winner of the Centaur Builder Challenge (reported $4,000, over 50 builds). Code inspection, not executed test/benchmark proof; precise judging rationale unknown.
+
+Trellis joined structured social-trade events by asset, side and time, compared entry prices, quantified temporal overlap in a user-selected group, evaluated replacement candidates, and tracked newly formed consensus separately from historical results. It excludes or marks uncertain timestamps/prices, checks quote compatibility and ties, links source posts, and implements a bounded request budget and lightweight deployment. It does not prove copying or a profitable trading strategy.
+
+Reusable lesson: identify a question an upstream data provider does not answer, derive a rigorously defined new signal, let it change a user's decision, and make its limits visible. Use the sponsor's expensive existing capability rather than rebuilding it. Do not transplant social-trader grouping or chronology matching into another domain just because this project won.
 
 ## On-chain / cross-source integrity patterns
 
