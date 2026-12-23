@@ -1,607 +1,254 @@
 ---
 name: goated-benchmark
-description: Pressure-test a product against reusable patterns from strong and winning builds, then identify the smallest high-leverage improvements without bloating or destabilizing what already works.
+description: Use to review a feature, compare builds, assess a product against real alternatives or decide whether to release or submit. Verify the claims, expose blockers and recommend the smallest worthwhile changes.
 ---
 
 # Goated Benchmark
 
-*23 December 2026*
+**Field guide for deciding whether a build is good enough** · Edition 2 · 23 December 2026
 
-A reusable pressure-test for making products harder to dismiss, easier to understand, more differentiated, more trustworthy, and more competitive.
+> Give the strongest alternative the same input. Show where this build wins, where it loses and which difference matters to the user.
 
-Use it with `goated_foundation.md`:
+Use this guide on its own. Review the actual product and available evidence. Give a decision first. A focused review can take a few lines. Reserve the full scorecard for decisions that benefit from comparison.
 
-- `goated_foundation.md` = **how the project is organized and executed**.
-- `goated_benchmark.md` = **how strong the product itself is**.
-- Keep dedicated ideation/creative-explosion material separate. This file evaluates and sharpens ideas; it should not become an idea-generator dump.
-
-> **Accumulate signal, not checklist length.**
+[Choose the decision](#choose-the-decision) · [Check blockers](#check-blockers) · [Test the claim](#test-the-claim) · [Measure fairly](#measure-fairly) · [Inspect the proof](#inspect-the-proof) · [Score the build](#score-the-build) · [Decide what to fix](#decide-what-to-fix) · [Rehearse delivery](#rehearse-delivery) · [Worked review](#worked-review) · [Report](#report)
 
 ---
 
-# 1. The winning thesis
+## Choose the decision
 
-Before features, answer:
+**Default request**
 
-> **What important thing does this product do that the obvious alternative cannot do as well?**
+> Run Goated Benchmark on this build. Try the main task, compare it with the strongest real alternative and challenge the claim most likely to fail. Give me a verdict, the evidence, what to preserve and up to three fixes worth doing.
 
-A strong thesis is:
+| Decision | Compare against | Deliver |
+|---|---|---|
+| Did this fix work? | The original reproduction and a neighbouring case | Before and after, regression risk and remaining gaps |
+| Is the milestone real? | Agreed acceptance criteria and the previous working revision | Which claims advanced, stalled or regressed |
+| Is the product worth using? | The best available way to finish the same job, including doing nothing | Who benefits, who should stick with the alternative and why |
+| Can we release? | User commitments, supported environments and operational limits | Release, limit exposure or hold, with recovery conditions |
+| Can we submit? | Current official rules, rubric and judge access | Eligibility, proof by criterion, biggest vulnerability and final rehearsal |
+| Did we improve after changes? | The same fixtures, settings, baseline and scoring rules as the earlier run | Paired results, new failures, remaining uncertainty and a decision |
 
-- specific enough to demonstrate;
-- important to a real user;
-- structurally differentiated, not just differently branded;
-- strengthened by the sponsor/platform rather than decorated with it;
-- provable with a visible result, failure case, metric, or receipt.
+Review-only work ends with findings. If asked to improve the build, implement the smallest justified fix within scope, rerun the comparison and report the resulting decision. Avoid turning a review into a redesign.
 
-Weak: `AI ad generator.`
+### Establish what is being judged
 
-Stronger: `The model may create the scene, but it cannot silently alter approved product assets or ship an unaudited export.`
+Read the brief, applicable project instructions, current state, relevant changes, implementation, tests and available deployment evidence. Identify the revision under review and the version actually running. A video, a source tree and a hosted build may represent three different versions.
 
-Weak: `AI operations agent.`
+Write one sentence before scoring.
 
-Stronger: `A hallucinated diagnosis cannot directly become a destructive production action.`
+> When **[person]** faces **[specific moment]**, this build lets them **[finish a task or make a decision]** through **[mechanism]**. Compared with **[current method]**, we expect **[observable difference]** while preserving **[important constraint]**.
 
-Weak: `Faster media pipeline.`
+If the team has only an idea, assess the premise and propose a test. If only a README is available, assess the claims and mark execution unknown. Never invent a run to complete a table.
 
-Stronger: `A tiny edit should not force every expensive downstream asset to regenerate.`
+## Check blockers
 
-If the thesis is still generic, do not hide it under more features.
+For each applicable condition mark **pass**, **fail**, **unknown** or **N/A**. Link the observation and explain any exclusion. Decide which conditions are mandatory from the actual brief and consequences before seeing the result.
 
----
+| Condition | What could block the decision? | Check |
+|---|---|---|
+| Eligibility and scope | Ineligible entry, missing required integration, incompatible license or unapproved data use | Read the current requirements and inspect the actual submission or release contents |
+| Core outcome | A fresh user cannot finish, the result is wrong or a hidden mock supplies the essential step | Start clean, complete the task and inspect the final state |
+| Harm and authority | Data exposure, duplicate cost, irreversible loss or action outside the user's authority | Test the critical boundary safely with controlled inputs and verify the resulting state |
+| Truth of claims | The advertised result contradicts execution, depends on undisclosed assistance or cannot be checked | Reproduce it, narrow the claim or remove it |
+| Delivery and recovery | The intended audience cannot access the product, or a consequential release has no credible recovery path | Check audience permissions, environment, error handling and safe recovery |
 
-# 2. Creative differentiation gate
+**A failed mandatory condition blocks that decision. An unknown mandatory condition calls for verification.** A smaller scope may proceed only when it independently meets its requirements. A sandbox demo and a production rollout can legitimately receive different verdicts. A known limitation outside the promised scope still belongs in the report if it changes how people should use the product.
 
-The separate ideation system should generate the wild ideas. This benchmark asks whether the selected idea has **winning shape**.
+## Test the claim
 
-Pressure-test it with four questions:
+### Give the alternative a fair chance
 
-1. **Surprise** — is there a non-obvious mechanism, constraint, interaction, or failure mode that makes the build memorable?
-2. **Necessity** — does that mechanism solve a real problem rather than exist for novelty?
-3. **Demonstrability** — can a stranger see why it matters in under a minute?
-4. **Defensibility** — if ten teams use the same SDK/models, is this still recognizably ours?
+1. Identify the closest product or ordinary workflow that someone would really use. Check its current capabilities, version, access and pricing when those affect the decision. Include a competent manual method, spreadsheet, search, support request or existing SDK where relevant.
+2. Give both approaches the same legitimate inputs, permissions, quality bar and stopping point. Allow normal shortcuts. Include setup, waiting, review, correction and recovery wherever a user pays those costs.
+3. Find a case where the alternative should win. Explain what makes that case different. If the comparison rests on documentation alone, call the advantage a hypothesis.
+4. Remove or substitute the proposed differentiator in a controlled comparison. What gets slower, riskier, less accurate, more expensive or impossible? For a required sponsor, trace the exact input, operation, output and downstream decision. Separate compliance with the rules from the value added.
+5. Ask whether a team using the same platform could reproduce the result by following its quickstart. Identify the original contribution in the workflow, data relationship, interaction, decision rule or execution. If the difference disappears, narrow the pitch before adding features.
 
-Prefer **mechanism-level differentiation** over feature-count differentiation:
+A product can earn its place by helping people notice something, create something or enjoy an experience. Use evidence appropriate to the promise. A payment receipt establishes a transfer. A user returning voluntarily to make a second creation tests a different claim.
 
-- a protected boundary;
-- independent verification;
-- deterministic recovery;
-- a novel state transition;
-- meaningful cross-system coordination;
-- cost/latency collapse;
-- local/offline execution;
-- adversarial resistance;
-- a new way of composing sponsor primitives into a real user outcome.
+### Pick cases that can change the verdict
 
-Do not copy a winner's mechanism unless the underlying problem genuinely requires it.
+Start with the ordinary path and the most consequential realistic failure. Add the rows that could expose a different conclusion. Use authorized test environments, synthetic or consented data and reversible operations.
 
-Require a concrete before/after counterexample: same input, obvious alternative's result, our mechanism's result, and why the difference matters. Name the closest existing implementation and the exact unmet behavior. For data-driven products, a new useful relationship or derived measurement may be the entire differentiator; a state-changing transaction is not compulsory. If the evidence cannot establish the difference, do not award novelty for a clever pitch.
+| Case | Try | Inspect |
+|---|---|---|
+| First use | Clean account, no saved state and no coaching | Time to first useful result, wrong turns, help needed and whether the user understands the result |
+| Boundary | Just below, at and above the limit, including a value inside the range | Exact decision, units, rounding and any surprising reversal |
+| Ambiguity | Missing input, uncertain identity, stale record or conflicting sources | Whether the product distinguishes unknown from zero and offers a useful correction |
+| Interruption | Lose confirmation after the provider accepts, reconnect and retry | Final effects, recovery time and what the user believes happened |
+| Duplication | Repeat the same event, submit concurrently or include several copies of one source | Count distinct outcomes and reconcile them against the source |
+| Permission change | Remove access from a controlled test account during the task | Whether the protected action stops and private state remains protected |
+| Change over time | Reopen after a restart, update, expiry or source edit | Whether old data still works and stale conclusions get invalidated |
+| Accessibility and constraints | Try keyboard-only use, a narrow screen, enlarged text, slow network or denied device access | Whether people can complete or safely exit the same task |
 
----
+An expert walkthrough establishes the path an expert can follow. A claim about first-time users needs people who have not been coached through the interface. Record where they hesitate before offering help.
 
-# 3. Treat the rubric as a product requirement
+## Measure fairly
 
-For hackathons, competitions, grants, sponsor tracks, and platform challenges, determine:
-
-- exact judging criteria and weights;
-- required vs optional capabilities;
-- what must be real rather than mocked;
-- disqualifiers;
-- what the sponsor is actually trying to showcase;
-- what evidence a judge can inspect independently.
-
-Maintain a compact map:
-
-| Criterion | Weight | Implementation | Demo moment | Evidence |
-|---|---:|---|---|---|
-| Example | 30% | `packages/...` | 01:20 | test / URL / tx / hash |
-
-A judge should never have to reverse-engineer the repo to award points.
-
----
-
-# 4. Make sponsor technology load-bearing
-
-Bad:
+**Set the decision rule before looking at results.** Use a real requirement, a baseline or a worthwhile improvement agreed with the user. Label a proposed threshold and explain its basis. When an enforced condition or a visible before-and-after answers the question, use it directly.
 
 ```text
-Generate thing → upload to sponsor → show sponsor logo
+Question        What result would change the decision?
+Build           Revision, configuration, environment, device and relevant versions
+Comparator      Alternative, version, setup and why it is a fair choice
+Cases           Source, count, unit, selection, exclusions and expected outcomes
+Measure         What to count, units, denominator, start and stop events
+Guardrail       A harmful result that cancels any apparent gain
+Decision rule   Worthwhile gain, unacceptable loss and inconclusive result
+Run             Repeatable steps, order, repetitions, reset and output location
 ```
 
-Strong:
+### Match the measure to the claim
+
+| Claim | Primary observation | What could make it misleading? |
+|---|---|---|
+| “Faster” | Time from the same starting state to a correct, usable result | Cached inputs, excluded setup, retries or a faster wrong answer |
+| “Cheaper” | Total spend per successful task, including failed attempts and necessary review | Free credits, smaller inputs, hidden human work or omitted provider calls |
+| “More accurate” | Correct outcomes on independently labelled cases, with errors broken down by type | Cherry-picked examples, missing labels, repeated entities or an easy majority class |
+| “More reliable” | Completed tasks out of all attempts, plus duplicate effects and time to recover | Counting accepted requests as completions or excluding timeouts |
+| “Easier” | Unaided completions, errors, time and interventions | Experienced testers, coaching or comparing different tasks |
+| “More useful insight” | Cases where the extra information changes a decision correctly | Hindsight, a weak comparison or a signal with no available action |
+| “More engaging” | Voluntary repeats, saves, shares or a reasoned preference on comparable tasks | Forced clicks, novelty, incentives or tiny self-selected samples |
+| “Private or local” | Observed data flows, destinations, retention and behaviour without connectivity | Logging, remote fallback, analytics or measuring only one stage |
+
+### Keep the comparison honest
+
+- **Performance.** Separate cold and warm runs. Keep hardware, inputs, versions, region and network conditions comparable. Alternate run order where practical. Report sample size, typical time and variation. Show raw results for tiny samples. Use tail percentiles only when enough observations support them. Retain timeouts and failures.
+- **Humans.** Use equivalent tasks and vary which tool goes first to reduce learning effects. Separate observed behaviour from what people say they prefer. Record the denominator. One person finding a blocker is useful evidence of a problem, with limited power to estimate its frequency.
+- **Data.** Define who or what counts once, the collection window, eligibility, missingness, exclusions, ties and coverage. Keep related examples together when splitting data. For prediction, use only information available at decision time and evaluate on later untouched cases. Distinguish correlation, timing and causation.
+- **AI.** Freeze the evaluation examples and labels before tuning. Keep a separate development set. Record model, prompt version, tools, settings, repeat count and relevant cost. Count missed items, false additions, correct refusals, harmful actions and correction effort. Use a human or independent reference for consequential judgements. A model grading itself can repeat its own error.
+- **Uncertainty.** Give raw counts beside percentages. State when conditions differ, when the sample is too small or when the apparent improvement falls within normal variation. If a test changes after seeing the result, label it exploratory and confirm on fresh cases.
+
+A faster median among successful runs can hide a worse product. If the old build completes 10 of 10 tasks and the new one completes 6 of 10, report the four failures before claiming a speed gain. These numbers illustrate the reporting rule.
+
+## Inspect the proof
+
+Ask **“If the interface said success while the operation failed, what would expose it?”** Retrieve the saved bytes, inspect the resulting account state, recompute from raw inputs, compare to a clean rebuild or ask a second reviewer to follow the steps.
+
+Use one level per claim, alongside **passed**, **failed**, **blocked** or **unrun**.
+
+| Level | What the reviewer has |
+|---|---|
+| E0 | Proposed behaviour only |
+| E1 | Implementation inspected |
+| E2 | Isolated test, fixture or mock exercised |
+| E3 | Actual local workflow exercised end to end, with substitutions disclosed |
+| E4 | Required external service, network or device exercised in a named environment |
+| E5 | A second party independently reproduced or verified the stated result. Include the underlying environment and method. |
+
+A failed E4 run can overturn a passing E2 test. Independent reproduction of a local result still has local scope. A screenshot can establish what was displayed. Inspect a separate record to establish what the system actually did.
+
+**Keep a compact record for each contested claim.**
+
+| Claim | Expected | Observed | Status and level | Evidence | Decision impact |
+|---|---|---|---|---|---|
+| One retry produces one order | One durable order after a lost response | Two rows in a controlled local run | Failed · E3 | Example only, replace with the actual fixture and query result | Hold the affected flow |
+
+Record the revision, date, environment, steps, fixture and relevant substitutions once per run. Retain sanitized output and enough detail to rerun it. Attach the current run to the earlier one when assessing progress.
+
+### Turn a good build into a better question
+
+These are test ideas adapted from earlier case studies. Pick one that fits the actual failure cost. The historical examples and source links for the Long Tail cases are in [Goated Research](./goated_research.md#study-the-cases).
+
+| Inspiration | Question to ask of a new build |
+|---|---|
+| Rivet and Backstop | Can an impressive generated result bypass a protected asset, a policy decision or permission to act? |
+| TakeGraph | Does a small change reuse only valid work, and does the result still match a clean rebuild? |
+| Trellis, Luminol and Lightout | Are we counting users, events or copies? How many independent observations remain after grouping related records? |
+| Owoda | If the effect succeeds and confirmation disappears, can the user recover without paying twice? |
+| Checkify and Underwriter | Does a good headline hide a bad middle case or a component that disagrees with the total? |
+| VDA Ledger and Dustwipe | Can the user distinguish a verified value, an estimate and missing evidence before an irreversible decision? |
+
+The useful output of a case study is a test that might disprove our own claim. Retire tests that no longer apply and preserve those protecting a real invariant.
+
+## Score the build
+
+**Scoring is optional.** For a bug fix, report the result directly. For a competition, use the official criteria, scale and published weights first. Map each criterion to actual implementation, a demo moment and evidence. Keep unknown weights unknown. Label internal estimates separately from an organizer's assessment.
+
+For repeat reviews without an official rubric, use the following ten dimensions. Keep the same scope across runs.
+
+| Dimension | What earns full credit? |
+|---|---|
+| User need | The right people encounter the problem or actively seek the experience. The evidence matches the audience. |
+| Requirement fit | All material requirements are traceable to observed behaviour. |
+| Core task | A fresh user can complete the promised path and verify the result. |
+| Differentiation | The strongest alternative loses on a meaningful case for an identifiable reason. |
+| Integration | The required platform performs real work and its contribution survives a removal or substitution test. |
+| Evidence | Important claims have reproducible checks and independently inspectable results where needed. |
+| Failure and recovery | High-consequence failures are handled safely, with a tested route back. |
+| Advantage | The comparison shows a worthwhile improvement without unacceptable trade-offs. |
+| Engineering | The build can be set up, changed and operated safely for the intended environment. |
+| Experience and delivery | The intended audience understands the value, sees the key moment and can inspect the evidence. |
+
+Use **0** for demonstrated failure, **1** for severe gaps, **3** for an adequate result with meaningful limits and **5** for convincing proof at the required scope. Explain intermediate values. Use **?** for untested or insufficient evidence and **N/A** only for genuinely irrelevant criteria, with a reason.
+
+- With all applicable rows assessed, calculate `100 × points earned / (5 × applicable rows)`. Round once. Show the row scores, evidence and blockers alongside the total.
+- With unknown rows, report coverage and a range. For 30 points from eight assessed rows and two unknowns, the possible result is **60–80/100** with **8/10 assessed**. The lower end adds zero for the unknowns and the upper end adds full credit. Avoid ranking builds whose unresolved evidence could reverse the result.
+- For reruns, show which observations changed. If scope, criteria, weights or fixtures changed, evaluate the older build again under the new conditions or label the scores incomparable.
+
+A score summarizes evidence. It cannot override a blocker, prove demand or predict a prize.
+
+## Decide what to fix
+
+Order findings by the consequence of leaving them alone. Break ties by the cost and risk of the smallest change that can alter the decision.
+
+1. **Prevent harm or disqualification.** Address the mandatory condition or remove the affected scope if allowed.
+2. **Resolve the decisive unknown.** Run the cheapest check that could change the verdict. A missing observation may need no code change.
+3. **Repair the main task.** Fix the first point where users fail, lose confidence or cannot recover.
+4. **Make the strongest advantage visible.** Improve the comparison, result, explanation or access when the product already works.
+5. **Stop.** Defer changes that cannot affect the decision before the deadline. Preserve proven strengths and state what should stay untouched.
+
+Each recommendation needs an observed problem, its consequence, the smallest fix, an acceptance check, likely effort and regression risk. Identify the exact file, screen, command or step when available. Avoid made-up estimates.
+
+**Retest after each material change.** Repeat the failure, the original success and an adjacent case. Recheck the guardrail. A new test passing proves little about the previous defect unless it would have failed on the old build. If a fix shifts the problem elsewhere, reopen the finding. If the claim is already supported, recommend shipping within the verified scope.
+
+## Rehearse delivery
+
+For an ordinary release, run the task against the intended artifact, check the first useful result and the failure message, then confirm monitoring and recovery. For a demo, follow the event's real time limit. A short rehearsal can use this sequence.
+
+| Moment | What the audience should see |
+|---|---|
+| Opening | A specific person, the real input and why the obvious approach falls short |
+| Mechanism | The operation that changes what the person can do, including the required sponsor contribution |
+| Payoff | The user makes a better decision, creates something or completes the task |
+| Hard case | A realistic interruption, ambiguity or wrong result handled visibly |
+| Proof | A fair comparison or invariant, an inspectable receipt and a way to repeat the check |
+
+Reset the fixture and rehearse from a clean account. Check links with judge-level access. Label prerecorded, accelerated, simulated and cached steps. Compare the video, live build, README, benchmark, submission text and actual revision. Remove overstated guarantees and confirm required attribution, deadlines and upload status.
+
+## Worked review
+
+### Can the crew dismantle the set?
+
+**Illustration only.** An editor needs two usable angles of a letter changing hands. A fictional search tool locates likely timestamps. The editor confirms each usable angle. The alternative is ordinary search plus the camera log. A false declaration of coverage could cost a reshoot.
+
+Before testing, define the unit as **one distinct usable angle at the handoff**. A duplicate export adds no coverage. An obscured hand needs review. The editor must confirm the result. Compare time to a correct decision on matched, unseen scenes, including review time. Agree on the minimum useful saving with the crew before the trial.
+
+| Staged input | Expected decision | Hypothetical observation |
+|---|---|---|
+| One clear angle and two exports of it | One confirmed angle, request another | Tool counts three clips as three angles |
+| Another camera with the hand hidden | Review needed, keep the count at one | Tool asks for review |
+| A clear second angle | Two only after the editor confirms both | Editor confirms two and can reopen both moments |
+
+**Verdict — hold the coverage claim.** The first case can send the crew home too soon. The second and third cases show useful behaviour worth preserving. Speed cannot compensate for this failure.
+
+**Smallest fix.** Count confirmed angles per action using reliable source identity. Send uncertain matches to review. Preserve timestamp search and the editor's final say. Avoid adding a timeline editor.
+
+**Retest.** Repeat all three cases, then add a cropped re-export with missing camera metadata. Require zero false clearances in these cases. If that passes, compare time and correction effort on new scenes. If a camera log already performs as well, keep the simpler approach. Passing these few cases would still leave general reliability unmeasured.
+
+## Report
 
 ```text
-Remove sponsor primitive → product loses correctness, performance,
-trust, economics, execution capability, or core user value.
+Verdict       Decision for this audience and environment, plus what would reverse it
+Scope         Build, baseline, checks run and important limits
+Strongest     One result worth keeping and the evidence behind it
+Weakest       Most consequential failure or unknown, with reproduction steps
+Comparison    Same task, actual outcomes, trade-offs and relevant evidence levels
+Next moves    Up to three fixes or tests, each with acceptance criteria and risk
+Preserve      What already works and what to leave out
+Retest        Changed results, remaining blockers and final decision
 ```
 
-Ask:
-
-> **If the sponsor/platform disappeared, what important capability would break?**
-
-Good integrations include storage used for integrity/retrieval guarantees, chains used for settlement/enforcement/shared state, agent frameworks used for real orchestration or tool execution, and hardware used for measurable privacy/latency/offline/cost advantages.
-
-Decorative integration is usually visible immediately.
-
----
-
-# 5. Separate creativity/reasoning from authority
-
-When AI or probabilistic systems are involved:
-
-```text
-MODEL PROPOSES / GENERATES / REASONS
-                ↓
-POLICY / DETERMINISTIC CHECK / SOURCE-OF-TRUTH VALIDATION
-                ↓
-AUTHORIZED EXPORT / EXECUTION / TRANSFER / DEPLOYMENT
-```
-
-> **Generation is not permission to ship. Reasoning is not permission to act.**
-
-For each consequential path, decide:
-
-- what may be creative;
-- what must stay exact;
-- what must be independently grounded;
-- what must fail closed;
-- what action is irreversible or financially meaningful.
-
-Use the simplest boundary that protects the real invariant. Do not add cryptography, consensus, human approval, or policy engines as theater.
-
----
-
-# 6. Finish the real vertical slice first
-
-Prefer:
-
-```text
-real user input
-→ real core mechanic
-→ real sponsor/provider path where required
-→ real persisted/executed result
-→ real failure behavior
-→ real evidence
-→ polished demo
-```
-
-before speculative dashboards, marketplaces, extra agents, microservices, integrations, enterprise settings, or decorative analytics.
-
-The best next feature is often the one that makes the core claim more undeniable.
-
----
-
-# 7. Build a proof ladder, not a vanity test count
-
-For every central claim, climb as high as practical:
-
-```text
-E0 — idea only
-E1 — implementation/scaffolding exists
-E2 — unit/mock proof
-E3 — real local end-to-end proof
-E4 — real external/provider/hardware/network proof
-E5 — independently reproducible/verifiable proof
-```
-
-Do not describe E2 as E4.
-
-Testing should cover the product's claims, not merely lines of code:
-
-- happy path;
-- malformed/missing input;
-- realistic provider/network failure;
-- stale/duplicated/tampered state when relevant;
-- core security/trust invariant;
-- deterministic/reproducible behavior where claimed;
-- clean-checkout or fresh-environment execution;
-- the exact path used in the demo.
-
-For important workflows, keep a **golden fixture** that can reproduce both success and at least one meaningful refusal/failure path.
-
----
-
-# 8. Failure → invariant → permanent protection
-
-Do not patch meaningful failures once.
-
-```text
-FAILURE
-  ↓
-GENERAL FAILURE CLASS
-  ↓
-INVARIANT
-  ↓
-TEST / GUARD / AUDIT / STATE MACHINE
-  ↓
-REGRESSION PROTECTION
-```
-
-A bug that teaches something should improve the long-term system.
-
-Example:
-
-```text
-A font silently renders empty glyphs
-→ required characters are not guaranteed by the chosen font
-→ invariant: every rendered character must exist before export
-→ glyph-coverage audit + blocking test
-```
-
----
-
-# 9. Replace important trust with receipts
-
-Ask of every important claim:
-
-> **What is the receipt?**
-
-A useful receipt may contain:
-
-- content/input hashes;
-- source revision;
-- transaction/deployment/storage IDs;
-- execution trace;
-- model/version/seed where relevant;
-- audit observations and thresholds;
-- benchmark output;
-- test run;
-- timestamps;
-- provenance/export manifest;
-- independently retrieved/recomputed state.
-
-Weak: `Verified ✅`
-
-Strong: `Verified against source X, bytes Y, recomputed value Z, with the exact audit result recorded.`
-
-The more consequential the claim, the less it should depend on a decorative badge.
-
----
-
-# 10. Independently verify critical state
-
-When practical, do not let the same component both make a critical claim and be the only evidence that it is true.
-
-Ask:
-
-> **If every internal status field incorrectly said “success,” how would we catch it?**
-
-Examples:
-
-- retrieve and hash stored bytes instead of trusting a DB row;
-- query the real network/provider instead of trusting a deployment report;
-- recompute an output rather than trusting a UI badge;
-- validate model output deterministically where possible;
-- compare two independent evidence sources when one can drift or lie.
-
----
-
-# 11. Turn the headline into a number
-
-Strong products often compress their advantage into one memorable measurement.
-
-Examples:
-
-```text
-18 nodes total
-4 rebuilt
-14 reused
-10 provider calls avoided
-```
-
-```text
-Cold: 71.7s
-Warm: 45.4s
-90/90 blocking checks passed
-0 outbound connections
-```
-
-A good metric is:
-
-- tied directly to the thesis;
-- measured on the real system;
-- compared against a fair baseline when useful;
-- reproducible;
-- explicit about environment/fixture;
-- hard to inflate with vanity statistics.
-
-Preserve the benchmark as:
-
-```text
-checked-in command + fixture + environment + raw result + summary + caveats
-```
-
-Never fabricate precision or cherry-pick a deliberately weak baseline.
-
-When a claim is derived from observational or historical data, document the population/window, units, eligibility, missing data, duplicates, ties, confounders and coverage as relevant. Separate observation from causation or attribution (earlier does not prove copied). Avoid hindsight leakage: distinguish retrospective exploration from forward evaluation, and disclose when evidence is incomplete. A metric is optional when an independently verifiable before/after or enforced invariant better proves the thesis.
-
----
-
-# 12. Engineer the demo before the final day
-
-The demo is part of the product.
-
-A strong short demo should answer, fast:
-
-1. What hurts?
-2. Why does the obvious approach fail?
-3. What is our non-obvious mechanism?
-4. Where is the sponsor/platform load-bearing?
-5. What is the **one memorable moment**?
-6. What number proves the claim?
-7. What happens when it breaks or is attacked?
-8. What evidence remains afterward?
-
-Recommended arc:
-
-```text
-PROBLEM
-→ OBVIOUS FAILURE
-→ CORE MECHANIC
-→ LIVE SUCCESS
-→ REALISTIC FAILURE / TAMPER
-→ DETECTION / REFUSAL / RECOVERY
-→ HEADLINE METRIC
-→ RECEIPT / EVIDENCE
-```
-
-Do not spend a short judging video clicking through navigation.
-
-## Demo/video proof path
-
-Before submission, maintain one compact `demo-plan.md` (or equivalent) containing:
-
-```text
-HOOK — 10–20s: problem + one-sentence thesis
-SETUP — minimal input/context
-LIVE PATH — prove the core mechanic end to end
-WOW MOMENT — the thing judges will remember
-FAILURE PATH — tamper/bad model/provider failure where meaningful
-PROOF — metric + receipt + real integration evidence
-CLOSE — why this matters + sponsor fit
-```
-
-Also maintain:
-
-- exact demo fixture/input;
-- exact commands/URLs/accounts needed;
-- expected outputs;
-- fallback recording path if live infrastructure fails;
-- clean-screen/rehearsal checklist;
-- video time budget;
-- final submission links tested from a logged-out/private browser.
-
-The recorded video should show **real execution**. If footage is sped up, simulated, cached, or prerecorded, disclose it clearly rather than creating misleading evidence.
-
----
-
-# 13. Submission-ready proof bundle
-
-A winning build should be easy to verify after the pitch.
-
-Where appropriate, ship:
-
-```text
-README: thesis + 60-second verification path
-live demo: fastest way to experience value
-video: judge-compressed story
-benchmark: reproducible headline metric
-fixture: known input for success/failure
-receipt/evidence: output proving what happened
-submission-check: secrets, links, licenses, required files
-```
-
-The repository, demo, and video should tell the same story.
-
----
-
-# 14. Production credibility should support the thesis
-
-Production-readiness is not “add Kubernetes.”
-
-Only invest in operational qualities that matter to the product or rubric:
-
-- retries/idempotency;
-- recovery/reconciliation;
-- observability;
-- secrets/permissions;
-- durable state;
-- concurrency/rate limits;
-- deployment reproducibility;
-- user-facing failure states;
-- safe handling of irreversible actions.
-
-Make relevant qualities visible in the demo/evidence when they are scored.
-
----
-
-# 15. Winner-pattern references
-
-These are **generalized lessons, not architectures to copy**.
-
-## Rivet — bounded creativity + enforced export boundary
-
-Verified from the public build: protected product/logo/text assets route around the generative path; exports are blocked by named audits; a Campaign Receipt records hashes, timings, audit observations and repairs; the repo exposes reproducible test/benchmark commands and demonstrates both a verified campaign and a tampered/refused one.
-
-Reusable lessons:
-
-> **Use models where variability helps; deterministic controls where correctness matters.**
-
-> **A refusal can be as compelling as a success when it proves the product's core promise.**
-
-> **Make the strongest claim reproducible from the repository, not only visible in a polished UI.**
-
-## TakeGraph-style — incremental work + independent correctness
-
-Reusable lessons:
-
-- model expensive work as dependencies;
-- rebuild only invalidated work;
-- fingerprint the things you reuse;
-- verify reuse against real stored state;
-- explain why work was reused/rebuilt;
-- measure avoided work;
-- turn discovered inconsistencies into canonical invariants.
-
-> **Optimization becomes credible when it is deterministic, measurable, externally checked, and explainable.**
-
-## Backstop-style — reasoning is not authority
-
-Reusable lessons:
-
-- AI proposes diagnosis/action;
-- real signals ground it;
-- deterministic guardrails decide whether execution is permitted;
-- unsafe model conclusions are intentionally demonstrated and blocked.
-
-> **The strongest agent demos often prove what the agent is prevented from doing, not only what it can do.**
-
-## Trellis — new intelligence from a sponsor's existing structured data
-
-Source: [Timidan/trellis, inspected Dec 22, 2026](https://github.com/Timidan/trellis/tree/bbf6410b97072ff6bd64b332f60518dcdbff9d8a). Winner of the Centaur Builder Challenge (reported $4,000, over 50 builds). Code inspection, not executed test/benchmark proof; precise judging rationale unknown.
-
-Trellis joined structured social-trade events by asset, side and time, compared entry prices, quantified temporal overlap in a user-selected group, evaluated replacement candidates, and tracked newly formed consensus separately from historical results. It excludes or marks uncertain timestamps/prices, checks quote compatibility and ties, links source posts, and implements a bounded request budget and lightweight deployment. It does not prove copying or a profitable trading strategy.
-
-Reusable lesson: identify a question an upstream data provider does not answer, derive a rigorously defined new signal, let it change a user's decision, and make its limits visible. Use the sponsor's expensive existing capability rather than rebuilding it. Do not transplant social-trader grouping or chronology matching into another domain just because this project won.
-
-## On-chain / cross-source integrity patterns
-
-> **Use decentralized infrastructure when independent enforcement or shared verifiable state is part of the product, not as decorative provenance.**
-
-> **When one evidence source can drift or lie, cross-verification can turn weak telemetry into a stronger integrity claim.**
-
----
-
-# 16. Goated scorecard — 100 points
-
-Score what materially applies; mark irrelevant dimensions `N/A` rather than inventing work.
-
-| Dimension | Points | 9–10 quality looks like |
-|---|---:|---|
-| Problem + thesis | 10 | memorable, important, demonstrable crux |
-| Rubric/user fit | 10 | highest-value requirements are undeniable |
-| Vertical slice | 10 | real E2E path + meaningful failure behavior |
-| Integration depth | 10 | sponsor/platform is load-bearing |
-| Evidence | 10 | central claims are independently reproducible/verifiable |
-| Failure resilience | 10 | realistic adversarial/failure proof exists |
-| Measurable advantage | 10 | fair reproducible headline metric |
-| Engineering credibility | 10 | production qualities support the thesis |
-| Demo memorability | 10 | clear mechanism + wow moment + proof |
-| Scope + differentiation | 10 | focused, structurally distinct, no feature bloat |
-
-Interpretation:
-
-```text
-90–100  Exceptional: polish proof and submission execution.
-80–89   Strong: fix the few highest-leverage gaps.
-70–79   Competitive but vulnerable.
-60–69   Functional, weak competitive proof.
-<60     Revisit thesis, vertical slice, proof, or requirement fit.
-```
-
-A fatal missing requirement can still lose with a high total.
-
----
-
-# 17. Gap prioritization
-
-Do not implement every low score.
-
-```text
-Priority = Impact × Relevance × Evidence Gain × Demo Value
-           -----------------------------------------------
-                    Cost × Risk × Scope Creep
-```
-
-Prefer work that proves the thesis, closes a high-weight rubric gap, deepens a load-bearing integration, creates a memorable demo moment, converts trust into evidence, or produces a defensible metric.
-
-Deprioritize work that merely adds features, infrastructure, agents, dashboards, dependencies, or speculative scale.
-
----
-
-# 18. Benchmark review format
-
-When asked to benchmark a repo, inspect the actual implementation, current state, issues/PRs, tests, live integrations, and current competition requirements before scoring.
-
-Return:
-
-```markdown
-# Goated Benchmark Review
-
-## Product thesis
-One sentence.
-
-## Current score
-XX/100
-
-## What is already strong
-Evidence-backed strengths.
-
-## Highest-leverage gaps
-For each: why it matters, evidence level, smallest strong fix, cost/risk.
-
-## Do NOT change
-Strengths/settled decisions to preserve.
-
-## Recommended next moves
-Only the highest-value actions.
-
-## Demo/proof opportunity
-The strongest memorable success + failure + metric + receipt path.
-
-## Requirement impact
-Which criterion/user outcome each move improves.
-```
-
-Generic advice is a failed benchmark review.
-
----
-
-# 19. Final pressure test
-
-Before a consequential submission/release:
-
-- Can a stranger explain it after one minute?
-- Is the thesis specific and structurally differentiated?
-- Does the core path work end to end without hidden mocks?
-- Is the sponsor/platform genuinely load-bearing?
-- What central claim still depends on trust instead of proof?
-- Have we tested the failure most likely to embarrass us?
-- Can we demonstrate that failure safely?
-- What is the one memorable metric?
-- Can it be reproduced?
-- What receipt remains after execution?
-- Does the demo expose the technical insight quickly?
-- Do README, live app, video, evidence, and rubric map tell one coherent story?
-- What should we deliberately **not** add before the deadline?
-
----
-
-# 20. Living benchmark protocol
-
-When studying another winner:
-
-1. verify what was actually built;
-2. verify the rubric/judge context when available;
-3. separate fact from inference;
-4. extract the reusable mechanism;
-5. strengthen an existing rule before adding a new one;
-6. delete repetition created by the update;
-7. never turn this file into a museum of winners.
-
-> **A new winner should improve our judgment, not increase our token bill.**
-
----
-
-# Invocation examples
-
-```text
-Compare this repo against goated_benchmark.md and the real hackathon rubric. Preserve what already works. Verify implementation before scoring, rank only the highest-leverage gaps, and do not recommend feature bloat.
-```
-
-```text
-Benchmark this build, then turn only the top three justified improvements into bounded issues with acceptance criteria and a concrete demo/proof path.
-```
-
-```text
-Re-score after the latest milestone. Show which claims moved up the evidence ladder, what still depends on trust, and the single demo moment most likely to make the product difficult to dismiss.
-```
+For a narrow review, lead with the failing step, its consequence and the check that would close it. For a competition, add the rubric map and the strongest moment to demonstrate. If nothing material is wrong, explain the evidence for that conclusion and the limits of the review.

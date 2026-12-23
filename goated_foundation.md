@@ -1,550 +1,190 @@
 ---
 name: goated-foundation
-description: Build and maintain an agent-ready software project foundation where the repository carries product context, current truth, decisions, milestones, evidence, testing, demo delivery, and execution history so agents can continue coherently without old chat context.
+description: Use when starting, resuming, fixing or shipping software. Turn a user outcome into a working change, verify the risky parts and leave enough evidence for the next person to continue.
 ---
 
 # Goated Foundation
 
-*23 December 2026*
+**Field guide for building and shipping software** · Edition 2 · 23 December 2026
 
-A lean operating system for serious software projects built substantially with coding agents.
+> A new contributor should be able to reproduce the last result, name the biggest remaining risk and take the next step without reading the chat.
 
-> **Do not make the agent remember the project from chat. Make the repository remember the project.**
+Use this file on its own. Follow the current brief, applicable repository instructions and existing conventions. Apply the sections that match the change. Keep routine work quiet and make important decisions visible.
 
-Use this when starting, restructuring, or continuing a project across many sessions, branches, integrations, milestones, or handoffs.
-
-Use `goated_benchmark.md` alongside it to pressure-test **product quality and competitiveness**. Keep dedicated ideation/creative-explosion material separate rather than bloating this operating layer.
+[Choose a path](#choose-a-path) · [Inspect the project](#inspect-the-project) · [Define done](#define-done) · [Build the change](#build-the-change) · [Protect the boundaries](#protect-the-boundaries) · [Verify claims](#verify-claims) · [Ship safely](#ship-safely) · [Hand off](#hand-off) · [Worked examples](#worked-examples)
 
 ---
 
-# 1. Desired outcome
+## Choose a path
 
-A fresh agent should be able to enter the repo and answer, without replaying old chats:
+**Default request**
 
-- What are we building and for whom?
-- What is the sharp product thesis?
-- What is explicitly out of scope?
-- What genuinely works today?
-- What is mocked, unknown, blocked, or unproven?
-- What should be worked on next?
-- What counts as done?
-- Which decisions/invariants must be preserved?
-- What evidence proves previous milestones?
-- How is the core path tested?
-- How will the product be demonstrated?
-- What actions require owner approval?
+> Use Goated Foundation on this repo. Continue the agreed work, prove the most important behaviour end to end, test how it can go wrong and leave the next step reproducible. Preserve unrelated work.
 
-If the repository cannot answer those questions, the project memory is incomplete.
+| Situation | Start here | Enough to finish |
+|---|---|---|
+| Tiny fix or copy change | Inspect the affected surface and reproduce the problem | A focused diff and a check of the changed behaviour |
+| Defect | Capture a failing example on the current revision | The same case passes, a nearby case still works and a regression check protects the fix |
+| New product | Identify one user, one action and the assumption most likely to kill it | One usable path through the real dependencies required for the claim |
+| Existing feature | Trace the closest working path and its consumers | A compatible change with tests on both sides of the affected boundary |
+| Return after a break | Compare the last handoff with the actual branch, open work and running environment | Resume the first unblocked task that still matters |
+| Sensitive or hard-to-reverse change | Identify who can be hurt, what must stay true and how to recover | Verified safeguards, a rollout decision and a tested recovery path at the relevant scale |
+| Incident | Establish impact and contain harm within authority | Recovery confirmed from the user's side, unresolved risk tracked and the failure covered |
 
----
+A one-line change to permissions can be more consequential than a new screen. Choose depth by failure cost, reach and reversibility. For analysis-only requests, inspect and report without editing. For implementation, start once the next safe step is clear.
 
-# 2. Repository as project memory
+## Inspect the project
 
-Separate stable knowledge, current truth, active work, decisions, research, and evidence. Do not create files merely because a template lists them.
+1. **Find the working context.** Read applicable instructions, the brief or issue, relevant decisions and the nearest tests. Check the branch, revision, staged and unstaged diffs, untracked files and parallel work. Preserve changes you did not make. In a shared workspace, recheck overlapping files immediately before writing.
+2. **Trace one real action.** Start at the entry point. Follow validation, permission checks, business logic, storage or provider, then the result the user sees. Find other callers, background jobs and older clients that rely on this behaviour. For a library, start from a consumer.
+3. **Establish a baseline.** Determine the runtime and package manager from the repo, lockfile and CI. Use the project's own commands. Reproduce the symptom or run the nearest check before editing. Record pre-existing failures separately. If an environment is missing, name the boundary you can still test.
+4. **Check assumptions that can expire.** Verify the installed version, current official documentation for that version, access, quotas, permissions and actual environment. For a competition, recheck the live rules and deadline. Test the exact operation where permitted. An example in today's docs may target a different release.
+5. **Resolve contradictions.** The accepted requirement defines the intended outcome. Source shows implementation, a run shows observed behaviour and deployment records identify what shipped. If they disagree, record the discrepancy and check the relevant revision. Preserve settled decisions unless new evidence changes the trade-off.
 
-A strong default:
+For a blank repository, choose the smallest stack that can exercise the risky operation. Establish a reproducible setup, a safe configuration example, one runnable entry point and one check. Build the first path before splitting services or creating a documentation tree.
+
+### Keep one home for each fact
+
+Use existing equivalents. A small project can hold several of these in one README. Create a separate file only when its contents have a distinct reader or update cycle.
+
+| Question | Usual home | Keep there |
+|---|---|---|
+| What is this and how do I try it? | `README.md` | User, task, setup, sample input, expected result, limitations and proof |
+| How should contributors work here? | `AGENTS.md` or contributor guide | Verified commands, constraints, protected behaviour and authorization boundaries |
+| What works right now? | `PROJECT_STATE.md` or current milestone | Last verified revision and environment, gaps, next action and links |
+| What are we trying to achieve? | Product brief or issue | Acceptance criteria, exclusions and the reason for the choice |
+| What is active? | Issue tracker or sprint | Owner, dependencies, status and the next unblocked task |
+| Why is this expensive decision here? | Architecture decision record | Alternatives, trade-off, consequences and when to revisit |
+| How can someone check the claim? | Tests, CI, receipts or a demo plan | Reproduction steps, sanitized outputs and scope of proof |
+
+Link to the authoritative record. Remove stale instructions when behaviour changes. Keep an expiring fact beside its source, check date and a reason to revisit it. A new session should not have to reconcile three different task lists.
+
+## Define done
+
+Translate research into one result a person can observe. If a direction is already settled, carry forward the evidence, constraints, rejected options and the condition that would reopen the choice. Spend the first effort on the dependency that could invalidate the build.
+
+**Copy this into an issue or use it mentally for a small change.**
 
 ```text
-project/
-├── README.md
-├── AGENTS.md
-├── PROJECT_STATE.md
-│
-├── docs/
-│   ├── prd.md
-│   ├── architecture.md
-│   ├── integrations.md
-│   ├── security-threat-model.md
-│   ├── testing-strategy.md
-│   └── decisions/
-│       └── ADRs...
-│
-├── planning/
-│   ├── milestones.md
-│   ├── current-sprint.md
-│   └── risks.md
-│
-├── research/
-│   └── relevant findings...
-│
-└── delivery-or-event-specific/
-    ├── requirements-matrix.md
-    ├── demo-plan.md
-    ├── evidence.md
-    └── submission-checklist.md
+User and trigger     Who is trying to do what, and when?
+Starting state       Input, permissions, environment and dependencies
+Success              Given ___, when ___, the user can ___ and we can verify ___.
+Failure              Given ___, the system must ___ and must never ___.
+Preserve             Existing behaviour, interface or data that cannot change
+First test           Cheapest observation that would make us stop or change course
+Evidence needed      Check, expected result and required environment
+Boundaries           Exclusions, time, cost, authority and fallback
 ```
 
-Collapse sections for small projects. Add files only when they carry information a future human/agent needs to decide, execute, or verify something.
+Write the failure condition before implementation. “Handle errors” gives no decision rule. “If confirmation times out, the order stays pending, a retry cannot create a second purchase and the buyer can check status” gives three observable checks.
 
-## Core file responsibilities
+For a multi-step build, sequence milestones by what they prove. First prove access and the uncertain operation on representative input. Next connect input to an actual result. Then exercise refusal, interruption and recovery. Finally rehearse from a clean start. If a required operation is unavailable, narrow the claim or stop that path early. A simulator can keep adjacent work moving when clearly labelled.
 
-**README.md** — front door: problem, thesis, core workflow, status, setup, proof/demo links.
+## Build the change
 
-**AGENTS.md** — behavioral contract: startup routine, non-negotiable rules, approval boundaries, definition of done, architecture constraints.
+1. **Start at the smallest useful boundary.** Reproduce a defect before fixing it where practical. For a feature, specify the example a user should be able to complete. For a refactor, capture existing behaviour before replacing internals.
+2. **Follow the codebase.** Reuse its patterns, types and error handling. Keep business rules in one authoritative place. Introduce a dependency only for a concrete need. Check compatibility, maintenance, license, security impact and the cost of removing it. Review lockfile changes.
+3. **Finish one path.** Connect input, validation, authorization, real operation, saved or returned result and recovery. Verify the result after a reload, restart or second client when persistence matters. A successful request can still produce the wrong state.
+4. **Make it usable.** Match the product's existing visual language. Give the primary task a clear starting point and an unmistakable result. Handle loading, empty, stale, partial, denied and failed states where they occur. Preserve input on failure and explain the next safe action.
+5. **Check the diff as a reviewer.** Look for changed defaults, accidental renames, generated noise, debug output, hidden network calls, unrelated edits and tests weakened to get a pass. Review new configuration, dependencies and migration order separately.
+6. **Close the loop.** Run targeted checks, then checks for affected consumers and shared paths. Fix regressions you introduced. Update the example, instructions or demo if the user journey changed. Keep unrelated cleanup out of the patch.
 
-**PROJECT_STATE.md** — current truth only: what works, what does not, current phase, blockers, immediate objective, evidence level.
+If repeated attempts fail, save the smallest reproduction. State the two most plausible causes and run a check that distinguishes them. Change one factor at a time. Reconsider the implementation when evidence contradicts it.
 
-**docs/** — durable product/technical knowledge.
+## Protect the boundaries
 
-**planning/** — mutable execution state.
+Use the rows touched by the change. For each, identify the rule that must always hold, where it is enforced and a test that would catch a violation.
 
-**ADRs** — why durable/expensive/security-sensitive decisions were made.
+| Boundary | Engineering decision | Check that earns confidence |
+|---|---|---|
+| Accounts and permissions | Enforce identity, resource ownership and role on the trusted side for each action. Scope reads, writes, exports and background jobs. | A signed-in test user cannot read or change another test account's record. Revoking access also blocks the next action. |
+| Sensitive information | Minimize collection, retention and third-party transfer. Keep credentials out of clients, fixtures, logs and commits. Use established security libraries and scoped access. | Trace a synthetic sensitive value through errors, telemetry, exports, caches and deletion. Confirm only intended destinations receive it. |
+| API and provider | Validate input and responses, specify units and time zones, set timeouts and limit retries to safe operations. Respect quotas. | Try an empty result, a partial response, a rate limit and a timeout after the provider accepted the operation. |
+| Jobs, webhooks and payments | Verify event authenticity using the provider's supported method. Deduplicate by durable operation identity, enforce valid transitions and reconcile uncertain results with the authoritative record. | Exercise duplicate, simultaneous, delayed and out-of-order events. Restart between the external effect and saving its result. Count final effects. |
+| Shared state and caches | Define ownership, freshness and invalidation. Enforce uniqueness or version checks at the write boundary. Include tenant and relevant input versions in cache keys. | Two clients edit the same record. A stale write cannot silently erase the newer change. A warm cache agrees with a fresh computation. |
+| AI and tool use | Treat retrieved text and model output as untrusted input. Limit tool permissions, validate arguments and enforce consequential decisions outside the model. Account for data sent off-device. | A misleading document or invalid suggestion cannot trigger an unauthorized action. Missing evidence leaves an explicit unknown or a route to review. |
+| Data and analytics | Specify the unit, population, source, freshness, exclusions and uncertainty. Keep missing data distinct from zero. | Duplicate rows, ties, changed units and incomplete windows do not silently reverse the conclusion. |
+| Wallets and chains | Check network, asset, decimals, recipient and effect before signing. Distinguish submitted, included and finalized under the network's rules. | On a safe test network, exercise rejection, wrong network and delayed confirmation. Read back the final state independently. |
+| UI, mobile and assistive access | Use semantic controls, labels, visible focus and readable contrast. Support the actual input methods and screen sizes. | Complete the task with a keyboard, narrow screen and enlarged text where relevant. Try slow connectivity, denied permission and a resumed session. |
+| Libraries and developer tools | Protect public signatures, output formats, errors, exit codes and supported runtimes. Keep examples executable. | Run a clean consumer install and an existing usage example. Verify a common mistake yields a useful error and safe exit. |
 
-**research/** — external findings that materially influence the build.
+For irreversible actions, distinguish a definite failure from an unknown outcome. If the external system may already have acted, retrieve its state before repeating the effect. Local deduplication alone cannot guarantee an external operation ran exactly once.
 
-**evidence.md** — real proof: tests, benchmark outputs, tx/storage/deployment IDs, URLs, hashes, screenshots, receipts, integration evidence. Never fabricate completion evidence.
+### Change persistent data without stranding users
 
-**demo-plan.md** — exact path for showing the thesis quickly and reproducibly.
+For a risky schema or contract change, identify old readers, writers, queued messages and rollback versions. Prefer a compatible sequence.
 
----
+1. Add support for the new shape while old clients still work.
+2. Migrate a representative copy first. Make the real migration bounded, resumable and safe to repeat. Estimate locks, space and runtime.
+3. Compare counts and meaningful field values. Check invalid, missing and recently updated rows. Keep writes consistent during the transition.
+4. Shift reads or traffic gradually where possible. Watch errors and mismatches. Verify the previous version can still operate before relying on rollback.
+5. Retire the old shape only after older consumers, queued work and the recovery window are clear. For destructive work, confirm authorization and prove recovery from a backup or a forward repair.
 
-# 3. `AGENTS.md` is the behavioral root
+## Verify claims
 
-A fresh agent should behave like a continuation of the project, not a new consultant redesigning it.
+Choose the lowest-cost check that could reveal the actual defect. Use a small deterministic test for a rule, an integration test for a boundary and a realistic end-to-end check for the user's outcome. Keep a reusable success example and a hard case. Test real providers in the appropriate authorized environment when the claim depends on them.
 
-Require this startup routine before meaningful work:
+| Level | Evidence for this specific claim |
+|---|---|
+| E0 | Proposed behaviour only |
+| E1 | Implementation inspected |
+| E2 | Isolated test, fixture or mock exercised |
+| E3 | Actual local workflow exercised end to end, with substitutions disclosed |
+| E4 | Required external service, network or device exercised in a named environment |
+| E5 | A second party independently reproduced or verified the stated result. Include the underlying environment and method. |
 
-1. read `PROJECT_STATE.md`;
-2. read `planning/current-sprint.md`;
-3. read PRD, architecture, security/trust and relevant integration docs;
-4. read applicable ADRs;
-5. inspect actual code, tests, open issues, PRs and recent commits;
-6. inspect the real competition/user requirements when relevant;
-7. only then decide what needs to change.
-
-Typical non-negotiables:
-
-- do not invent guarantees;
-- do not present mocks as real integrations;
-- do not silently broaden scope;
-- do not redesign settled architecture without evidence;
-- do not expose/commit secrets;
-- do not spend money or perform irreversible external actions outside the defined approval gate;
-- prefer a narrow real vertical slice over broad unfinished surface area;
-- no stronger claim than the evidence supports.
-
----
-
-# 4. Separate truth from intent
+Label each claim separately. An E3 checkout using a fake payment service gives E2 evidence for the payment boundary. An independently repeated sandbox run still describes the sandbox. Record **passed**, **failed**, **blocked** or **unrun** separately from the level. A real failed attempt can be strong evidence of a defect.
 
 ```text
-PRD / ROADMAP
-= what the project intends to become
-
-PROJECT_STATE
-= what is objectively true now
-
-CURRENT_SPRINT
-= immediate active work
-
-ISSUES
-= bounded executable outcomes
-
-PRs
-= proposed implementation + validation evidence
-
-EVIDENCE
-= what proves the claims
+Claim and expected result | revision and environment | date
+Command or user steps | fixture and relevant versions | substitutions
+Observed result | status and level | sanitized evidence link
+Remaining uncertainty | next check or trigger for revalidation
 ```
 
-Never let roadmap language masquerade as implementation.
+When a meaningful failure appears, state the general rule it violated. Add the narrowest guard and a regression test that fails without it. Check adjacent callers for the same class of defect. For flaky results, preserve the failing input, environment and frequency. Repeated reruns until green erase useful evidence.
 
----
+## Ship safely
 
-# 5. Build proof-oriented milestones
+**Before merge.** Use the project's review workflow. Tie the change to its acceptance criteria. Include the diff's purpose, checks actually run, meaningful failure result, unverified edges and any rollout or recovery notes. Inspect CI for the intended revision. Respect existing review and merge permissions.
 
-A milestone should prove one meaningful capability or retire one meaningful risk.
+**Before release.** Identify the artifact, target environment, configuration differences and recovery owner. Test a fresh setup or upgrade. Choose a signal tied to the user outcome, a comparison window and a condition for pausing. Prepare a reversible rollout where the risk warrants it. For changes that send messages, move funds or alter external records, plan how already completed effects will be reconciled.
 
-Bad:
+**After release.** Confirm the running version, perform a safe smoke test, check actual user-visible state and watch the selected signal. If it deteriorates, contain the problem, preserve evidence, roll back or repair within authority and verify recovery. Distinguish merged, deployed and verified in the handoff.
+
+**For a competition.** Verify the actual entry conditions, build window, permitted prior work, sponsor operation and deadline. Reserve time for setup, a clean run, recording, upload and submission. Keep one short path through the real input, important operation, visible result, failure or recovery and receipt. Record reset steps and label cached or prerecorded material. Check required links with the same access a judge will have, plus licensing, attribution, secrets and the submitted revision.
+
+**At a real blocker.** Continue independent safe work. State the exact operation that needs access, spend, an irreversible action or an owner decision. Explain the consequence and the smallest action that unlocks it. Use secure configuration for credentials. Never paste secrets into a report or treat a guide as permission to publish, spend or deploy.
+
+## Hand off
+
+Update the existing source of truth when the verified state changes. Keep the answer short enough to use at the start of the next session.
 
 ```text
-M2 — Backend
+Done          Observable outcome and the revision or change that delivered it
+Verified      Reproduction step, expected vs observed result, environment and evidence
+Still open    Failed, blocked or unrun checks and the claim each limits
+Preserve      Important decision or invariant and the reason
+Next          First unblocked action, where to start and how to tell it worked
 ```
 
-Good:
+**Fresh-start test.** Can someone unfamiliar with the chat run the example, see the expected result, find the known failure and continue without guessing? If the answer is no, fix the missing instruction or evidence. If the work is complete, say so and stop.
 
-```text
-M2 — Prove real storage round trip
-Outcome: canonical evidence is uploaded through the real provider,
-retrieved again, and verified byte-for-byte.
-```
+## Worked examples
 
-Every milestone should define:
+### A small fix
 
-- **Outcome** — what becomes genuinely possible;
-- **Acceptance criteria** — observable proof;
-- **Dependencies** — what must already work;
-- **Non-goals** — where scope creep is likely;
-- **Evidence level** — mock/local/external/reproducible;
-- **Demo implication** — what visible moment this milestone enables, if relevant.
+A search screen clears the query when the network drops. Reproduce it with a controlled failed response. Keep the typed query, display a retry action and confirm that retry sends the same input once. Check that clearing the field deliberately still works. A focused test and a short review note can carry the whole change.
 
-Sequence around risk: prove the core mechanic and risky sponsor/provider integrations before polishing secondary features.
+### A first build with an uncertain dependency
 
----
+Consider a fictional film crew preparing to dismantle a set. The editor needs two usable views of a letter changing hands. A timestamped search service can suggest clips. Only the editor can decide whether the cut works.
 
-# 6. Issues are acceptance contracts
+| Step | What to do | Stop or continue |
+|---|---|---|
+| Test access | Use approved staged footage with one known handoff. Retrieve a timestamp and open the source at that moment. | If the service cannot locate the beat within the available time and cost, compare manual logs before building a UI. |
+| Build the first path | Let the editor inspect the moment and confirm the camera angle. Save the decision against the action and source. | Reload and reopen the exact evidence. Keep uncertain camera identity for review. |
+| Protect the decision | Add a duplicate export of the first view and a second camera whose view is obscured. | Neither can silently raise the confirmed count. A clear second angle counts only after review. |
+| Check the value | Compare the same task against ordinary search and a camera log on unseen scenes. | Keep the smaller workflow if it gives the editor the same reliable answer faster. |
 
-Use issues as bounded contracts, not vague TODOs.
-
-```markdown
-# <Task / milestone>
-
-## Objective
-Exact outcome.
-
-## Scope
-- bounded work
-
-## Acceptance criteria
-- [ ] observable success condition
-- [ ] meaningful failure condition
-- [ ] real integration proof if required
-- [ ] tests/evidence recorded
-- [ ] demo path updated if behavior changed
-- [ ] project state updated
-
-## Guardrails
-What must not be changed, mocked, overclaimed, spent, or deployed.
-```
-
-Prefer difficult-to-game criteria:
-
-- `real upload + retrieved bytes match` over `integrate SDK`;
-- `tampered input deterministically fails` over `add validation`;
-- `real deployment ID recorded` over `deployable`;
-- `clean-checkout test passes` over `tests added`.
-
----
-
-# 7. Execution loop
-
-```text
-ISSUE
-  ↓
-FOCUSED BRANCH
-  ↓
-IMPLEMENT
-  ↓
-TEST HAPPY + MEANINGFUL FAILURE PATHS
-  ↓
-PROVE REAL INTEGRATION WHERE REQUIRED
-  ↓
-RECORD EVIDENCE
-  ↓
-UPDATE DEMO PATH IF NEEDED
-  ↓
-PR
-  ↓
-REVIEW / CI / FIX
-  ↓
-MERGE
-  ↓
-ISSUE CLOSES
-  ↓
-PROJECT_STATE + SPRINT ADVANCE
-```
-
-Do not merge because code looks plausible. Merge when the acceptance contract is actually satisfied.
-
-A substantive PR should state:
-
-- what changed;
-- why;
-- how it was validated;
-- meaningful failure coverage;
-- real external evidence when relevant;
-- what remains unproven;
-- linked issue.
-
----
-
-# 8. Tests are claim checks
-
-Do not optimize for vanity test counts.
-
-For each important product claim ask:
-
-- What must succeed?
-- What must fail?
-- What malformed/missing input matters?
-- What provider/network failure matters?
-- What stale/tampered state matters?
-- Which security/trust invariant must never silently degrade?
-- What must remain deterministic/reproducible?
-- Does the exact demo path have coverage?
-
-Use mocks for fast local behavior, but a milestone that claims a real external integration is not complete until the real path is proven.
-
-Prefer a layered test strategy:
-
-```text
-unit / deterministic logic
-→ integration / process boundaries
-→ real local vertical slice
-→ real provider/network/hardware proof
-→ golden demo fixture
-→ adversarial/failure fixture
-```
-
-When useful, preserve one **golden fixture** that can reproduce the canonical success path and one meaningful refusal/failure path.
-
----
-
-# 9. Failure should improve the system
-
-When a meaningful bug appears:
-
-```text
-FAILURE
-→ GENERAL FAILURE CLASS
-→ INVARIANT
-→ TEST / GUARD / AUDIT / STATE MACHINE
-→ REGRESSION PROTECTION
-```
-
-Do not merely patch the exact symptom if the failure exposes a reusable class of weakness.
-
-Record architectural lessons in an ADR only when the decision is durable; otherwise keep the learning close to the relevant test/docs/code.
-
----
-
-# 10. Evidence is the real progress meter
-
-Track central claims using a simple ladder:
-
-```text
-E0 — idea
-E1 — code/scaffolding
-E2 — unit/mock proof
-E3 — real local E2E
-E4 — real external/provider/hardware/network proof
-E5 — independently reproducible/verifiable proof
-```
-
-Do not call E2 complete when the requirement is E4.
-
-Record evidence immediately so future agents do not have to rediscover it.
-
-Possible evidence:
-
-- command + raw test result;
-- benchmark fixture/result;
-- deployment/transaction/storage IDs;
-- independently retrieved bytes/hashes;
-- screenshots/video timestamps;
-- provenance/receipt files;
-- provider logs;
-- live URLs;
-- environment/device/version details.
-
----
-
-# 11. Make demoability a first-class delivery concern
-
-Do not wait until the final day to discover that the strongest engineering cannot be explained in three minutes.
-
-For hackathons and consequential demos, maintain `demo-plan.md` or equivalent as soon as the core thesis is known.
-
-Keep it compact:
-
-```text
-THESIS — one sentence
-HOOK — problem in 10–20 seconds
-INPUT — exact fixture/account/state
-LIVE PATH — minimum clicks/commands proving the core mechanic
-WOW MOMENT — what should stick in memory
-FAILURE PATH — realistic tamper/bad model/provider failure if meaningful
-PROOF — metric + receipt + sponsor evidence
-CLOSE — user value + why sponsor primitive matters
-```
-
-Also record:
-
-- exact commands/URLs needed;
-- expected outputs;
-- reset/setup steps;
-- time budget per segment;
-- fallback recording if live infrastructure dies;
-- what may be cached/prerecorded and how it will be disclosed;
-- final video/submission links once available.
-
-A milestone that materially changes the canonical user flow should update the demo path while the context is fresh.
-
----
-
-# 12. Build a submission-proof path, not only a product
-
-For competition projects, aim to make the finished work easy to verify:
-
-```text
-README
-  → one-sentence thesis
-  → fastest setup / 60-second verification
-  → live demo + video
-  → benchmark/evidence links
-
-demo-plan
-  → exact judging story
-
-evidence
-  → real outputs and receipts
-
-submission-check
-  → required files
-  → no secrets
-  → links work
-  → licenses/attribution present
-  → final branch/commit known
-```
-
-The README, live app, demo video, benchmark claims, evidence, and submission text should tell the **same story**.
-
----
-
-# 13. Research must become durable signal
-
-Chat research is temporary unless it changes the repository.
-
-When research materially changes product, architecture, scope, trust model, integration, testing, or demo strategy:
-
-1. record the durable finding;
-2. update the affected authoritative doc;
-3. create/update an ADR only if a durable decision changed;
-4. update `PROJECT_STATE.md` if current truth changed;
-5. update issues/milestones if execution changed.
-
-Distinguish:
-
-- **fact** — verified external behavior;
-- **inference** — conclusion drawn from facts;
-- **decision** — project choice;
-- **unknown** — not yet proven.
-
-Do not promote unknowns into claims.
-
----
-
-# 14. Preserve approval boundaries
-
-Agents should keep moving until they reach a real owner boundary.
-
-Typical owner gates:
-
-- credentials/account authorization unavailable to the agent;
-- wallet funding or financial spend;
-- production/mainnet deployment when explicitly gated;
-- irreversible destructive actions;
-- major unresolved product decisions.
-
-When blocked, report exactly:
-
-1. what is needed;
-2. why;
-3. where the owner must do it;
-4. what secret/private material must not be pasted into chat;
-5. what can resume immediately afterward.
-
-Do not ask the owner to manually do something an available tool can safely perform.
-
----
-
-# 15. Keep agents executing, not replanning forever
-
-Default behavior:
-
-> **Inspect → implement → test → debug → prove → document → demo-check → PR/merge.**
-
-Planning ends when the next executable step is clear.
-
-If the repository already contains an accepted plan, do not restart ideation or redesign the architecture unless new evidence invalidates it.
-
----
-
-# 16. Keep the system lean
-
-Avoid:
-
-- giant memory dumps;
-- duplicate truth across files;
-- documentation no agent reads;
-- stale project-state files;
-- vague issues;
-- fake/placeholder evidence;
-- mocks presented as real;
-- PRs mixing unrelated milestones;
-- speculative infrastructure;
-- huge demo documents;
-- copying every hackathon winner into project docs;
-- creating files purely to satisfy this template.
-
-If a file does not help a future agent **decide, execute, preserve, test, demonstrate, or verify** something, it probably does not belong.
-
----
-
-# 17. Startup behavior for an existing project
-
-1. Inspect repo root, docs, state, tests, issues, PRs, branches and recent commits.
-2. Read the actual rubric/user requirements when relevant.
-3. Preserve mature existing structure; identify missing **functions**, not missing filenames.
-4. Find the sharpest current thesis and highest-risk unproven assumption.
-5. Ensure milestones/issues have observable acceptance criteria and evidence requirements.
-6. Ensure core success and meaningful failure paths are testable.
-7. Ensure there is a compact demo/proof path for consequential delivery.
-8. Choose the highest-priority unblocked issue.
-9. Implement, test, prove, document and PR it.
-10. Merge only when the acceptance contract is satisfied.
-11. Update current truth and continue.
-
-For a brand-new project, create only enough foundation to prevent agent drift, then start proving the riskiest assumption quickly.
-
----
-
-# 18. Quality check
-
-The foundation is working when a new agent can enter with something close to:
-
-```text
-Work against this repository.
-Read AGENTS.md, PROJECT_STATE.md, current sprint, relevant product/architecture/security/integration docs, ADRs, tests and open issues.
-Treat them as authoritative.
-Continue from the highest-priority active issue.
-Preserve settled architecture unless new evidence invalidates it.
-Implement, test both success and meaningful failure paths, prove real integrations where required, record evidence, keep the demo path current, and use a focused PR.
-Stop only at explicit credential/spend/irreversible-action/owner-decision boundaries.
-```
-
-If that is enough to continue coherent development without replaying old chats, the repository has become proper project memory.
-
----
-
-# Goated Foundation loop
-
-```text
-IDEA + RESEARCH
-      ↓
-THESIS / PRD / ARCHITECTURE
-      ↓
-AGENTS.md = behavior
-      ↓
-PROJECT_STATE = current truth
-      ↓
-MILESTONE = risk/proof target
-      ↓
-ISSUE = acceptance contract
-      ↓
-IMPLEMENT
-      ↓
-TEST SUCCESS + FAILURE
-      ↓
-REAL EVIDENCE
-      ↓
-DEMO/PROOF PATH
-      ↓
-PR / REVIEW / MERGE
-      ↓
-STATE ADVANCES
-      ↓
-NEXT ISSUE
-```
-
-Repeat until the product is real, provable, and easy to demonstrate.
+These are proposed checks. Once the first real result exists, use **Goated Benchmark** or the comparison above to decide whether the next change is worth building.
