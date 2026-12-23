@@ -1,5 +1,7 @@
 # goat_cookbook
 
+*23 December 2026*
+
 This is where I'll be dropping reusable stuff I learn.
 
 ## Skills

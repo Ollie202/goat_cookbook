@@ -5,6 +5,8 @@ description: Preserve an approved UI direction across coding agents by turning v
 
 # Goated Design Lock
 
+*23 December 2026*
+
 Use this whenever a visual direction has been approved and another coding agent will implement or continue the frontend.
 
 > **A screenshot in chat is not a design system. Put the visual truth in the repository before handing off.**

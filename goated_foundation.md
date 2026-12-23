@@ -5,6 +5,8 @@ description: Build and maintain an agent-ready software project foundation where
 
 # Goated Foundation
 
+*23 December 2026*
+
 A lean operating system for serious software projects built substantially with coding agents.
 
 > **Do not make the agent remember the project from chat. Make the repository remember the project.**

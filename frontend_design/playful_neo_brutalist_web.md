@@ -1,5 +1,7 @@
 # Playful Neo-Brutalist Web Design Skill
 
+*23 December 2026*
+
 ## Purpose
 
 Use this skill when designing or rebuilding a frontend in a bold editorial style that blends:

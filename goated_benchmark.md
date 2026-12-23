@@ -5,6 +5,8 @@ description: Pressure-test a product against reusable patterns from strong and w
 
 # Goated Benchmark
 
+*23 December 2026*
+
 A reusable pressure-test for making products harder to dismiss, easier to understand, more differentiated, more trustworthy, and more competitive.
 
 Use it with `goated_foundation.md`:
