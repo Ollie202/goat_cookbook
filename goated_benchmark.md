@@ -150,7 +150,7 @@ Record the revision, date, environment, steps, fixture and relevant substitution
 
 ### Turn a good build into a better question
 
-These are test ideas adapted from earlier case studies. Pick one that fits the actual failure cost. The historical examples and source links for the Long Tail cases are in [Goated Research](./goated_research.md#study-the-cases).
+These are test ideas adapted from earlier case studies. Pick one that fits the actual failure cost. The historical examples and source links for the Long Tail cases are in [Goated Research, Edition 2](https://github.com/Ollie202/goat_cookbook/blob/d105d12eacb27dc5ad2d9b8cc7f19b32b7f229b5/goated_research.md#study-the-cases).
 
 | Inspiration | Question to ask of a new build |
 |---|---|

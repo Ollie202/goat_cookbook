@@ -1,12 +1,12 @@
 # Goat Cookbook
 
-**Three reusable guides for choosing, building and evaluating software** · Edition 2 · 23 December 2026
+**Three reusable guides for choosing, building and evaluating software** · Updated 27 December 2026
 
 Start with the decision in front of you. Each guide works independently. If the idea is settled, start with Foundation. If the product already works and you want an honest assessment, start with Benchmark.
 
 | I need to… | Open | What I should get back |
 |---|---|---|
-| Find an original idea or challenge one | [Goated Research](./goated_research.md) | A decision, the strongest alternative and the first test that could change the decision |
+| Find an original idea or challenge one | [Goated Research](./goated_research.md) | A decision, the strongest alternative, what depends on the sponsor and the first test |
 | Start a repo, fix a bug or continue a build | [Goated Foundation](./goated_foundation.md) | A working change, evidence of success and failure handling, and a clear handoff |
 | Know whether a change helped or a product is ready | [Goated Benchmark](./goated_benchmark.md) | A verdict, evidence, blockers and the few improvements worth making |
 
@@ -20,7 +20,7 @@ Give your coding assistant access to the relevant file or attach it to the reque
 
 ### Find the right thing to build
 
-> Read Goated Research and investigate this brief with fresh sources. Show me a real moment where the current approach breaks down. Compare genuinely different directions, challenge the strongest one and recommend a build, a first test, a narrower scope or a pass. Respect the time and access we actually have.
+> Use Goated Research on this brief. Challenge the strongest claim, show what breaks without the sponsor and give me a decisive test. Pick one harder technical task I can learn to own.
 
 ### Build or continue
 
@@ -44,12 +44,12 @@ Carry forward only what the next decision needs. Use the existing issue, review 
 
 | Handoff | Take with you |
 |---|---|
-| Research → Foundation | User, trigger, input, proposed mechanism, strongest substitute, first test, stop condition and constraints |
+| Research → Foundation | User, input, essential capability, original work, strongest substitute, first test, stop condition and one skill to practise |
 | Foundation → Benchmark | Revision, environment, acceptance criteria, reproduction steps, important failure, evidence and known gaps |
 | Benchmark → Foundation | The failing case or decisive unknown, smallest useful change, what to preserve and how to retest |
 | Benchmark → Research | The observation that invalidated the premise and what evidence would justify reopening it |
 
-**Follow one example end to end.** A film crew is about to dismantle a set. Can the editor prove they have two usable angles of a handoff? See how to [test the idea](./goated_research.md#a-worked-transfer-outside-finance), [build the first workflow](./goated_foundation.md#a-first-build-with-an-uncertain-dependency) and [spot a convincing but wrong result](./goated_benchmark.md#can-the-crew-dismantle-the-set).
+**Carry one decision across all three guides.** [Check the central claim](./goated_research.md#5-run-the-smallest-decisive-test), [build the first workflow](./goated_foundation.md#a-first-build-with-an-uncertain-dependency) and [test the result](./goated_benchmark.md#test-the-claim) against the same input.
 
 ## Keep it useful
 
