@@ -1,6 +1,6 @@
 ---
 name: goated-research
-description: Use for hackathon research, sponsor fit, product discovery, challenging an idea, studying winners, choosing a project name or learning from a result. Check what already exists, test the central claim and recommend whether to build, test, narrow or pass.
+description: Use for hackathon research, sponsor fit, product discovery, challenging an idea, studying winners, naming or learning from results. Compare hackathon ideas with fellow builders and recommend whether to build, test, narrow or pass.
 ---
 
 # Goated Research
@@ -30,10 +30,10 @@ For a sponsored build, define the main user outcome before choosing features. Re
 | Test | What to show |
 |---|---|
 | Remove it | Keep the rest working. Which core actions fail, and what can users still accomplish? |
-| Replace it | Try the easiest credible substitute on the same input. What capability, reliability, cost or speed changes enough to matter? |
+| Replace it | Could a team our size ship the same outcome with another tool in the time available? Check access, cost and effort on the same input. |
 | Prove it | Show a real or clearly labelled sandbox result, the decision that depends on it and what happens if it fails. |
 
-**Require most of the product’s practical value to disappear when the sponsor capability is removed.** Judge by what users lose. Counting API calls, disabling the app artificially or putting a required step around an otherwise complete product proves nothing. If a trivial substitute preserves the experience, redesign or pass on that track. If dependency is plausible but untested, choose **Test first**.
+**Require most of the product’s practical value to disappear when the sponsor capability is removed.** Judge what users lose. Ignore artificial dependencies and API counts. Only treat a substitute as trivial when a team could actually integrate it under event constraints. If it preserves the experience with little work, redesign or pass. If uncertain, choose **Test first**.
 
 Remove our contribution too. If the starter kit already delivers the same outcome, find harder work worth doing. For multiple sponsors, remove each in turn. Map each to a different essential step or drop the extra integration. Skip this section for independent projects.
 
@@ -43,15 +43,15 @@ Find a specific moment where someone struggles, improvises, creates or plays. Lo
 
 Explore genuinely different directions. Keep one unconventional possibility alive long enough to test it. Look outside the obvious market. Ask what people already have but overlook, what becomes possible earlier, or what experience they would willingly return to. Hide the branding and interface. Merge ideas that still do the same job in the same way.
 
-Search for the **exact result a judge would remember**. Use everyday language, specialist terms and adjacent fields. Check current products, paid features, public code, research and past submissions. Give the best existing method the same messy input, including a manual workaround or a standard AI tool where relevant. Say where it wins. If it already delivers the surprise, retire the originality claim. Keep only a difference that changes what someone can achieve.
+Identify the **exact result a judge would remember**. Search peer demos, submissions and public code for that result. Try the same input with a simple workaround to check usefulness. For independent product research, also check existing products and paid features.
 
-## 4. Learn from winners without copying them
+## 4. Compare fellow hackathon builders
 
-Before endorsing a hackathon build, check prior editions and the same track, then comparable events with similar constraints, technology or judging. Aim for two or three relevant winners and an ordinary entry or starter for comparison. For a full roster request, cover every requested placement.
+**Hackathon competitors are fellow entrants.** Start with published entries in the current track, then prior editions and similar events. Match team size, build time, tools and judging criteria where possible. If entries are hidden, say so. Use company docs for feasibility only. Never reject a hackathon idea because a company offers a similar feature.
 
-Verify placements with organizers. Trace a central action and a failure through available demos, code and tests from the judging period. Separate team claims, inspected code, observed behaviour and tests you ran. Flag later additions. Distinguish judges’ comments from your interpretation.
+Compare an ordinary entry and two or three relevant winners where available. Verify placements with organizers. Trace one action and one failure through event-time demos, code or tests. Separate claims, inspected code, observed behaviour and tests you ran. Flag later additions. For full roster requests, cover every requested placement.
 
-Extract a principle and explain where it stops applying. A prize alone proves neither demand nor the reason for winning. If there’s no close precedent, compare the hardest technical challenge or user behaviour separately. Let an original idea earn its place through a direct experiment.
+Use the rubric to show where peers lead and what a judge could try that sets our build apart. Separate your interpretation from judges’ comments. A prize alone proves neither demand nor why a project won. If no close precedent exists, compare the hardest technical challenge or user behaviour.
 
 ## 5. Run the smallest decisive test
 
@@ -59,10 +59,10 @@ Identify the uncertainty most likely to reverse the decision. Decide in advance 
 
 | Verdict | Evidence needed |
 |---|---|
-| **Build** | Real interest, a meaningful advantage, a tested core action and time to deliver. For sponsored events, require the removal test to pass and compare relevant competitions. |
+| **Build** | Real interest, a meaningful advantage, a tested core action and time to deliver. For hackathons, compare peer entries. For sponsored tracks, require the removal test to pass. |
 | **Test first** | One unresolved question could change the decision. Give the test and stop condition. |
 | **Narrow** | A smaller part has a clear advantage. Cut the rest and retest it. |
-| **Pass** | The benefit is already covered, the sponsor adds little or the work outweighs the likely value. |
+| **Pass** | Peers already deliver the same result with no meaningful difference, the sponsor adds little or the work outweighs the likely value. |
 
 Lead with the decision and strongest evidence. Give the best objection, what would change the call and one next move. Avoid invented scores and win odds. For discovery, show up to three distinct options unless asked for more. For sponsored finalists, state what breaks without the sponsor and how to prove it. If none survive, say so.
 
