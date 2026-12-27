@@ -1,6 +1,6 @@
 ---
 name: goated-research
-description: Use for hackathon research, sponsor fit, product discovery, challenging an idea, studying winners, naming or learning from results. Compare hackathon ideas with fellow builders and recommend whether to build, test, narrow or pass.
+description: Use for hackathon research, sponsor fit, product discovery, challenging an idea, studying winners, naming or learning from results. Learn from relevant past builds and recommend whether to build, test, narrow or pass.
 ---
 
 # Goated Research
@@ -43,15 +43,15 @@ Find a specific moment where someone struggles, improvises, creates or plays. Lo
 
 Explore genuinely different directions. Keep one unconventional possibility alive long enough to test it. Look outside the obvious market. Ask what people already have but overlook, what becomes possible earlier, or what experience they would willingly return to. Hide the branding and interface. Merge ideas that still do the same job in the same way.
 
-Identify the **exact result a judge would remember**. Search peer demos, submissions and public code for that result. Try the same input with a simple workaround to check usefulness. For independent product research, also check existing products and paid features.
+Identify the **exact result a judge would remember**. Try the same input with a simple workaround to check usefulness. For independent product research, also check existing products and paid features.
 
-## 4. Compare fellow hackathon builders
+## 4. Learn from past hackathon builds
 
-**Hackathon competitors are fellow entrants.** Start with published entries in the current track, then prior editions and similar events. Match team size, build time, tools and judging criteria where possible. If entries are hidden, say so. Use company docs for feasibility only. Never reject a hackathon idea because a company offers a similar feature.
+Search across past hackathons in two directions. Find projects that solved the same user problem, whether they won or not. Then find winners whose architecture, interaction design or demo solves a challenge we face, even in another field. Rank by relevance. Skip current entrants and company comparisons unless requested. Use technical documentation for feasibility.
 
-Compare an ordinary entry and two or three relevant winners where available. Verify placements with organizers. Trace one action and one failure through event-time demos, code or tests. Separate claims, inspected code, observed behaviour and tests you ran. Flag later additions. For full roster requests, cover every requested placement.
+Aim for two or three useful precedents. Verify awards with organizers. Trace a key action and a failure through event-time demos, code or tests. Separate claims, code you inspected, behaviour you observed and tests you ran. Flag later additions. Cover every placement for full roster requests.
 
-Use the rubric to show where peers lead and what a judge could try that sets our build apart. Separate your interpretation from judges’ comments. A prize alone proves neither demand nor why a project won. If no close precedent exists, compare the hardest technical challenge or user behaviour.
+For each precedent, explain the decision worth adapting, why it helps, where it stops working and what we’ll do differently. Never copy a project or combine features just because they won. Separate judges’ comments from inference. End with one original action a user can try and how it fits the rubric.
 
 ## 5. Run the smallest decisive test
 
@@ -59,10 +59,10 @@ Identify the uncertainty most likely to reverse the decision. Decide in advance 
 
 | Verdict | Evidence needed |
 |---|---|
-| **Build** | Real interest, a meaningful advantage, a tested core action and time to deliver. For hackathons, compare peer entries. For sponsored tracks, require the removal test to pass. |
+| **Build** | Real interest, a meaningful advantage, a tested core action and time to deliver. For hackathons, apply lessons from past builds. For sponsored tracks, require the removal test to pass. |
 | **Test first** | One unresolved question could change the decision. Give the test and stop condition. |
 | **Narrow** | A smaller part has a clear advantage. Cut the rest and retest it. |
-| **Pass** | Peers already deliver the same result with no meaningful difference, the sponsor adds little or the work outweighs the likely value. |
+| **Pass** | The idea repeats a past build without improving the outcome, the sponsor adds little or the work outweighs the likely value. |
 
 Lead with the decision and strongest evidence. Give the best objection, what would change the call and one next move. Avoid invented scores and win odds. For discovery, show up to three distinct options unless asked for more. For sponsored finalists, state what breaks without the sponsor and how to prove it. If none survive, say so.
 
