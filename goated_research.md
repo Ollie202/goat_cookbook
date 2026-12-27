@@ -5,7 +5,7 @@ description: Use for hackathon research, sponsor fit, product discovery, challen
 
 # Goated Research
 
-**Edition 4 · 27 December 2026**
+**Edition 3.1 · 27 December 2026**
 
 > What can someone do after using this that they struggle to do today? What makes that possible? How can we prove it?
 
