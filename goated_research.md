@@ -1,87 +1,164 @@
 ---
 name: goated-research
-description: Use for hackathon research, sponsor fit, product discovery, challenging an idea, studying winners, naming or learning from results. Learn from relevant past builds and recommend whether to build, test, narrow or pass.
+description: Use when choosing a hackathon, finding or challenging an idea, checking whether something has been built before, judging how deep a sponsor integration goes, naming a project, studying winners or reviewing a result.
 ---
 
 # Goated Research
 
-**Edition 3.1 · 27 December 2026**
+**Edition 4 · 28 December 2026**
 
-> What can someone do after using this that they struggle to do today? What makes that possible? How can we prove it?
+> A judge should recognise the problem in ten seconds and never see the answer coming.
 
-Start with a link, screenshot or rough idea. **“Use Goated Research on this”** is enough. Use only the sections the question needs. Keep the research thorough and the answer short.
+“Use Goated Research on this” with a link, a screenshot or half an idea is enough. A hackathon starts at step 1, a sponsor at 3, an idea at 2, 5 and 6, a name at 8. Read the log in step 10 first.
 
-## 1. Set the decision
+Look things up live, with a link and a date beside anything that matters. Say what you checked, what you're guessing and what wouldn't open. Argue against your own favourite as hard as the builder's. Keep private details out of searches and the answer short enough for a phone.
 
-For a proposed idea, try to disprove its biggest claim first. For an open brief, start from both the people involved and what the technology makes possible. For a review, start from what actually happened.
+## What moves the odds
 
-Challenge your own idea as hard as the builder’s favourite. Say where the argument breaks and what would change your view. Correct errors plainly. If a new idea interrupts a build, compare both against the same deadline and explain what switching costs. Apply the same checks to every pivot.
+Counted on 28 December 2026 across more than 64,000 public projects from [ETHGlobal](https://github.com/mashharuki/ethglobal-winners-insight), [Devpost](https://github.com/Vujavujavuja/hackathon-stack-race) and [Colosseum](https://github.com/lucatrevisanii/colosseum-pitch-study). 1x is the average entry at the same event. Lean on these, then judge the idea in front of you.
 
-Begin each new investigation with live research. Prioritize the last 90 days, then widen the search. Link evidence beside important claims and date changing facts. State what you could verify and what remains unknown. Keep private details out of searches.
-
-For events, read the rules, updates and submission form. Check eligibility, local deadlines, judging, required tools, prior work, payout terms and confirmed paid places. Compare these with the builder’s available hours, budget, region, equipment and other commitments.
-
-## 2. Make the sponsor essential
-
-For a sponsored build, define the main user outcome before choosing features. Read the current docs, examples, limits and pricing. Trace one real path in plain language.
-
-**Input → sponsor operation → returned evidence or capability → our original work → visible result**
-
-| Test | What to show |
+| Helps | What we found |
 |---|---|
-| Remove it | Keep the rest working. Which core actions fail, and what can users still accomplish? |
-| Replace it | Could a team our size ship the same outcome with another tool in the time available? Check access, cost and effort on the same input. |
-| Prove it | Show a real or clearly labelled sandbox result, the decision that depends on it and what happens if it fails. |
+| **A small room** | Online Devpost events with 5,000 or more sign-ups gave prizes to 0.8% of entries in 2026. Under 200 sign-ups, 26% |
+| **Something you can hold** | Cards, phones, sensors, robots. 1.4x on ETHGlobal and Devpost |
+| **Moving or pricing money** | At crypto events. Lending, swaps, perps, prediction markets, cross-border and private payments. 2.3x on Colosseum, 1.2x on ETHGlobal |
+| **Real users or partners** | At startup contests. 79% of Colosseum's picks showed some in their pitch, against 26% of similar entries that won nothing |
+| **A team** | Four people 1.35x, solo 0.8x on Devpost |
+| **The sponsor's own tech** | 1.1x to 1.2x on ETHGlobal and Devpost |
+| **A full write-up** | Under 100 words won about half as often on Devpost |
 
-**Require most of the product’s practical value to disappear when the sponsor capability is removed.** Judge what users lose. Ignore artificial dependencies and API counts. Only treat a substitute as trivial when a team could actually integrate it under event constraints. If it preserves the experience with little work, redesign or pass. If uncertain, choose **Test first**.
-
-Remove our contribution too. If the starter kit already delivers the same outcome, find harder work worth doing. For multiple sponsors, remove each in turn. Map each to a different essential step or drop the extra integration. Skip this section for independent projects.
-
-## 3. Discover something worth building
-
-Find a specific moment where someone struggles, improvises, creates or plays. Look at real behaviour, unfinished tasks, workarounds and things people voluntarily repeat or share. Separate observed behaviour from imagined demand.
-
-Explore genuinely different directions. Keep one unconventional possibility alive long enough to test it. Look outside the obvious market. Ask what people already have but overlook, what becomes possible earlier, or what experience they would willingly return to. Hide the branding and interface. Merge ideas that still do the same job in the same way.
-
-Identify the **exact result a judge would remember**. Try the same input with a simple workaround to check usefulness. For independent product research, also check existing products and paid features.
-
-## 4. Learn from past hackathon builds
-
-Search across past hackathons in two directions. Find projects that solved the same user problem, whether they won or not. Then find winners whose architecture, interaction design or demo solves a challenge we face, even in another field. Rank by relevance. Skip current entrants and company comparisons unless requested. Use technical documentation for feasibility.
-
-Aim for two or three useful precedents. Verify awards with organizers. Trace a key action and a failure through event-time demos, code or tests. Separate claims, code you inspected, behaviour you observed and tests you ran. Flag later additions. Cover every placement for full roster requests.
-
-For each precedent, explain the decision worth adapting, why it helps, where it stops working and what we’ll do differently. Never copy a project or combine features just because they won. Separate judges’ comments from inference. End with one original action a user can try and how it fits the rubric.
-
-## 5. Run the smallest decisive test
-
-Identify the uncertainty most likely to reverse the decision. Decide in advance what to compare, how long to spend, what improvement matters and when to stop. Test a representative input and a difficult case. Show failure and recovery. Run safe, authorized checks where possible. Label plans, simulations and live results accurately. Never spend money or publish private material just to prove a point.
-
-| Verdict | Evidence needed |
+| Hurts | What we found |
 |---|---|
-| **Build** | Real interest, a meaningful advantage, a tested core action and time to deliver. For hackathons, apply lessons from past builds. For sponsored tracks, require the removal test to pass. |
-| **Test first** | One unresolved question could change the decision. Give the test and stop condition. |
-| **Narrow** | A smaller part has a clear advantage. Cut the rest and retest it. |
-| **Pass** | The idea repeats a past build without improving the outcome, the sponsor adds little or the work outweighs the likely value. |
+| **Only judging** | Guards, proofs, receipts, trust scores, audits, escrow. 4 wins from 867 on Colosseum, where 15 is average. 0.9x on ETHGlobal |
+| **Needing a crowd first** | Marketplaces, social apps. 2 wins from 634 on Colosseum, where 15 is average |
+| **Gluing agent ideas together** | Payments, limits and marketplaces for agents. 8 of 196 placed on ETHGlobal in 2026, where 18 is average |
 
-Lead with the decision and strongest evidence. Give the best objection, what would change the call and one next move. Avoid invented scores and win odds. For discovery, show up to three distinct options unless asked for more. For sponsored finalists, state what breaks without the sponsor and how to prove it. If none survive, say so.
+Topic made no difference on Devpost in 2026. Being early, or different for its own sake, made no steady difference on ETHGlobal.
 
-## 6. Make the build explainable
+## 1. Pick the room
 
-Assume intermediate experience. Start with the design decision. Trace one input through the system, explain why the approach beats the alternative and show where it can fail. Define unfamiliar concepts where they matter. Skip introductory lessons unless requested.
+The event moves the odds more than the idea does. Read the live rules, prizes and submission form, or the last edition's if they aren't out.
 
-Plan one complete workflow. Estimate hours and costs, name the first users, cut distractions and reserve time to deploy, test, record and submit. Give judges one action they can try unaided. Design the reveal around a visible change they can understand in seconds, including what the sponsor made possible.
+- **Odds.** Paid places divided by entries, for the event and the track. Hedera paid 11 projects at ETHGlobal New York, where 9 one-liners named it, and 11 at Agentic Markets, where 204 did. Below 1 in 20, we need a reason besides money.
+- **Judges.** A sponsor scores how well you used their tool. A main panel remembers a demo. A startup contest like Colosseum or [Arbitrum Open House](https://dev.to/arbitrum/what-winning-arbitrum-open-house-teams-do-differently-18f8) wants a team that will carry on.
+- **Points.** Copy out the rubric. Hours go where the weight is.
+- **Access.** Country, age, identity checks, payout, travel and whether past work can enter. One hard no ends it.
+- **Hours.** Count real ones, and keep the last fifth for deploying, recording and submitting.
 
-Use the last build to pick one harder task. If experience is unclear, start at intermediate level and adjust from the first attempt. Give them a concrete part to own, a failure to diagnose and a way to verify the fix. Keep a simpler fallback. Increase difficulty after they can reproduce the result and defend the tradeoff independently.
+Finish with **enter**, **this track only** or **skip**.
 
-## 7. Improve with evidence
+## 2. Burn the obvious list
 
-Before submission, record the biggest assumption and what a judge should be able to verify. Afterward, compare that prediction with user behaviour, judge feedback and winning work. Separate observed failures from guesses about a loss.
+Write down the fifteen ideas most entrants, and any AI, would pitch for this brief. Use the organiser's examples, the event's name, the starter kits and the entries already in.
 
-**We expected ___. We saw ___. Next time we’ll change ___ and verify it by ___.**
+Always on it are agents that pay for things, x402 paywalls, agent spending limits, agents hiring agents, trading agents, proofs and receipts, trust scores, escrow with judges, chat over a dashboard, study buddies, CV fixers and “Uber for” anything.
 
-Track submissions, wins, unaided demo completions and one skill gained. Review patterns every five entries. Carry the last demonstrated skill and unresolved weakness into the next project. When a lesson changes a recurring decision, replace weaker advice and test the revision in an unrelated field. Keep individual project stories in project notes. Report only changes actually saved.
+Drop them, and anything doing the same job the same way under a new name, chain or industry. One comes back when we can name the best build in its lane and the one thing ours does that it can't.
 
-## Naming on request
+In 2026, eighteen ETHGlobal projects had Leash in the name. All were about AI agents. None won anything.
 
-Reject generic problem statements, two keywords from the brief, category words glued to a benefit, recycled sounds and cosmetic respellings. Find a memorable detail, image, character or spoken double meaning. Say it aloud. Check exact and similar names across relevant products, communities, app stores and repositories. Offer one favourite unless asked for more. State the search limits and leave legal clearance open.
+## 3. Make the sponsor the engine
+
+See what they've paid for lately, then read the docs, changelog and open issues. List five things this tech can do that its rivals can't, with links. Star the newest and the strangest.
+
+| Level | What the sponsor's tech does | Call |
+|---|---|---|
+| **Bolt-on** | Gets a mention, or keeps a copy, hash, log or payment for something that already happened | No |
+| **Pipe** | Does a step a rival could do by tomorrow | Weak |
+| **Engine** | Does the hard part. The main action can't happen without it | Enter |
+| **Ground** | It's the engine, and other builders can use what we made with one call | Best for protocols and developer tools |
+
+**Pull the plug.** Take the sponsor out, keep the rest running and write down what the user can still do. If that's most of the product, it's a bolt-on. A check added just to make the app break doesn't count.
+
+**Say it in one sentence.** If the sponsor's tech isn't needed in it, go back.
+
+## 4. Find ideas in real places
+
+Finish one source before opening the next. Every idea carries a link or a named moment it came from. This file's examples are off limits, since everyone who reads it has them too.
+
+1. **The strange capability.** Take a starred item from step 3. Who would want exactly that, and what do they do today?
+2. **Ordinary people.** Walk through the Tuesday of eight random jobs. What gets copied by hand, done twice, lost or found out too late? [A study](https://arxiv.org/abs/2602.20408) found AI ideas vary more this way than when it thinks as famous founders, though less so in newer models.
+3. **Our own lives.** Ask the builder for two real complaints from this month, theirs or their clients'.
+4. **Unfinished business.** Read honourable mentions, abandoned winners and their open issues. Is what stopped them still in the way?
+5. **A move from elsewhere.** Take a winner from a different kind of event and give its move a new job.
+
+Look for play and beauty as hard as you look for pain. Then push apart any two that feel alike, and make each one bolder while it's still real.
+
+## 5. Steal like a professional
+
+Search by what a build does, whatever it's called. Try this event's gallery, [ETHGlobal](https://ethglobal.com/showcase), [Devpost](https://devpost.com/software/search), [Colosseum](https://colosseum.com/arena/projects/explore), [HackQuest](https://www.hackquest.io/projects) and GitHub. Devpost's terms bar scraping, so search it by hand. A company doing something similar proves it's possible and is never a reason to drop an idea.
+
+| | They do it the same way | They do it another way |
+|---|---|---|
+| **Same job as ours** | Dead, unless we start where they stopped | Only if ours fixes what their users complain about |
+| **Different job** | The steal. Take the move, change the job, credit it | Go |
+
+If someone already did it better than we could by the deadline, the smaller version is off the table. Open the code of the closest one or two. Write down what they left broken, what we're taking and what we're doing differently.
+
+Here's one move used three times. [Carte Bleue](https://ethglobal.com/showcase/carte-bleue-ftuuc) used a bank card's chip to recover a crypto wallet. [Tap2ETH](https://ethglobal.com/showcase/tap2eth-ck8gt) used the same kind of chip to pay in a shop. [Totient](https://dorahacks.io/build/54447) did it with the signature behind a Google login. The first two were ETHGlobal finalists and the third came first out of 972 at Gnome Tavern.
+
+More moves from winners.
+
+- **Let the sponsor's tech referee.** [Torchbeat](https://dorahacks.io/build/52686)'s contract replays every move of a rhythm game, so nobody can fake a score.
+- **Turn what people already have into the finished job.** [CrossBeam](https://claude.com/resources/articles/meet-the-winners-of-our-built-with-opus-4-6-claude-code-hackathon) turns blueprints and a city's correction letters into a plan to get approved.
+- **Skip the new habit.** [KOLlateral](https://ethglobal.com/showcase/kollateral-ho1d1) scores trading calls influencers already post.
+- **Bring a real catch.** [CopeyBara](https://ethglobal.com/showcase/copeybara-a74m0) replayed a 2022 hijack and showed the loss drop to zero.
+- **Step past the crowd.** While everyone limited agent spending, [Surety](https://ethglobal.com/showcase/surety-ms4gx) paid you back after one got tricked.
+
+## 6. Six questions
+
+1. **Is it good, or just unbuilt?** Say why someone wants it, or would show a friend, without “first”, “new” or “nobody has”.
+2. **Would the first person use it on a normal day?** Name them, the moment and what they do now. It has to work before anyone else joins and without a new habit.
+3. **Does it die without the sponsor?** It has to be Engine or Ground. Skip this if there's no sponsor.
+4. **Does it do something, or only judge?** If it only judges, run it on something that really happened and show the loss it would have stopped. No catch, no build.
+5. **What changes on screen, or in the room?** One moment, under ten seconds, that a judge would describe to a friend.
+6. **Can we finish it?** With the hours, skills and money we have.
+
+All six count for a main prize. On a sponsor track, question 3 decides and the rest are warnings.
+
+A no means rework it or test it. Tried blind on 246 ETHGlobal one-liners, steps 2 and 6 passed 47% of finalists and 23% of entries that won nothing, but turned away 29% of finalists. If the builder loves an idea they reject, test it.
+
+If nothing survives, go back to step 4 with different sources. Never pad the list. When the builder says no, log which question failed and change the source, since rewording gives you the same idea again.
+
+<a name="5-run-the-smallest-decisive-test"></a>
+
+## 7. Test the scary bit first
+
+What single thing would sink this if it turned out false? Try that first, with a normal input and a nasty one. Decide beforehand what counts as working and when to stop. Label what was real, simulated or planned. Never spend money or publish anything private to prove a point.
+
+Then call it. **Build** when the questions hold and the scary bit worked. **Test first** when one unknown could flip it. **Narrow** when one part is clearly strong. **Drop** when someone did it better, the sponsor is a bolt-on or the hours don't fit.
+
+## 8. Name it
+
+Look for a word the trade already uses, or an odd fact close to the product. Lamplighters lit street lamps on a schedule, so Lamplighter suits a tool that runs scheduled jobs. Skip words from the brief stuck together, misspellings, and worn-out names like Sentinel, Aegis, Leash, or anything with Agent, Guard, Proof or Vault in it.
+
+Say it out loud, then search the step 5 galleries, X and app stores. Finish “It's called ___ because ___”. If the second half explains the product, keep it. Offer one favourite and two spares.
+
+## 9. Hand it back
+
+Lead with the pick and why. Three ideas at most. A blank line means that idea isn't ready.
+
+- **Name and one sentence**, sponsor's tech included
+- **The moment.** Who, when, and what they do now
+- **On screen.** The ten seconds a judge remembers
+- **Sponsor.** The level, and what dies when the plug is pulled
+- **Closest build.** Link, result, and what we take or fix
+- **Could kill it.** The best argument against, and the first test with a time limit
+- **Yours to own.** One harder technical piece for the builder to make and explain
+- **Came from.** The source in step 4
+
+Say what would change the pick. No made-up scores or win chances. End with **the move**, the way of thinking that found this idea, in one sentence the builder can reuse without this file. [Goated Foundation](./goated_foundation.md) takes it from there.
+
+## 10. Keep it sharp
+
+Add a row before submitting and finish it after the results. This file is public, so keep private details out.
+
+| Event and date | Build and level | Biggest bet, and who we think wins | What happened | Next time |
+|---|---|---|---|---|
+| | | | | |
+
+**Rejected ideas**, one line each with the question that failed:
+
+Change a step only when the log shows the same miss twice, and cut as many words as you add. Recount the odds every three months. After any change, a trust score for agents and a report hashed onto the sponsor's storage should still fail. Google sign-in for a blockchain app and paying in a shop with your own bank card's chip should still pass.
+
+To get good without this file, note real complaints and who said them, give one winner's move a new job each week, and guess the winners before every announcement.
