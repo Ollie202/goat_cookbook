@@ -5,7 +5,7 @@ description: Use when choosing a hackathon, finding or challenging an idea, chec
 
 # Goated Research
 
-**Edition 4.1 · 28 December 2026**
+**Version 4.0 · 28 December 2026**
 
 > A judge should recognise the problem in ten seconds and never see the answer coming.
 
@@ -31,7 +31,7 @@ The event moves the odds more than the idea does. Read the live rules, prizes an
 - **Access.** Country, age, identity checks, payout, travel and whether past work can enter. One hard no ends it.
 - **Hours.** Count real ones, and keep the last fifth for deploying, recording and submitting.
 
-Then read the last two rounds of winners and say what this event pays for. The patterns below held across tens of thousands of past entries ([counts in Edition 4](https://github.com/goatxii3/goat_cookbook/blob/56f62b9559ebc11dbc8a9979e7692ec31b462256/goated_research.md#what-moves-the-odds)). Check they still hold here before leaning on them.
+Then read the last two rounds of winners and say what this event pays for. The patterns below held across tens of thousands of past entries ([the counts are here](https://github.com/goatxii3/goat_cookbook/blob/56f62b9559ebc11dbc8a9979e7692ec31b462256/goated_research.md#what-moves-the-odds)). Check they still hold here before leaning on them.
 
 **Tends to win.** Small rooms. The sponsor's tech doing the hard part. Something you can hold, tap or hear. Moving or pricing money, at crypto events. Real users before the deadline, at startup contests. A teammate or three. A full write-up.
 
