@@ -1,190 +1,185 @@
 ---
 name: goated-foundation
-description: Use when starting, resuming, fixing or shipping software. Turn a user outcome into a working change, verify the risky parts and leave enough evidence for the next person to continue.
+description: Use when starting, continuing, fixing, untangling or shipping a build. Gives the code a shape that stays easy to change, holds it there with one check after every change, and gets it past a judge and a real user.
 ---
 
 # Goated Foundation
 
-**Field guide for building and shipping software** · Edition 2 · 23 December 2026
+**Version 2.0 · 28 December 2026**
 
-> A new contributor should be able to reproduce the last result, name the biggest remaining risk and take the next step without reading the chat.
+> A stranger should be able to run it, poke it and change it without asking you anything.
 
-Use this file on its own. Follow the current brief, applicable repository instructions and existing conventions. Apply the sections that match the change. Keep routine work quiet and make important decisions visible.
+[Goated Research](./goated_research.md) picks what to build. This gets it built. Say “Use Goated Foundation on this repo” and what you want.
 
-[Choose a path](#choose-a-path) · [Inspect the project](#inspect-the-project) · [Define done](#define-done) · [Build the change](#build-the-change) · [Protect the boundaries](#protect-the-boundaries) · [Verify claims](#verify-claims) · [Ship safely](#ship-safely) · [Hand off](#hand-off) · [Worked examples](#worked-examples)
-
----
-
-## Choose a path
-
-**Default request**
-
-> Use Goated Foundation on this repo. Continue the agreed work, prove the most important behaviour end to end, test how it can go wrong and leave the next step reproducible. Preserve unrelated work.
-
-| Situation | Start here | Enough to finish |
+| You want to | Start at | Finished when |
 |---|---|---|
-| Tiny fix or copy change | Inspect the affected surface and reproduce the problem | A focused diff and a check of the changed behaviour |
-| Defect | Capture a failing example on the current revision | The same case passes, a nearby case still works and a regression check protects the fix |
-| New product | Identify one user, one action and the assumption most likely to kill it | One usable path through the real dependencies required for the claim |
-| Existing feature | Trace the closest working path and its consumers | A compatible change with tests on both sides of the affected boundary |
-| Return after a break | Compare the last handoff with the actual branch, open work and running environment | Resume the first unblocked task that still matters |
-| Sensitive or hard-to-reverse change | Identify who can be hurt, what must stay true and how to recover | Verified safeguards, a rollout decision and a tested recovery path at the relevant scale |
-| Incident | Establish impact and contain harm within authority | Recovery confirmed from the user's side, unresolved risk tracked and the failure covered |
+| Start something new | Step 1 | Someone who isn't you got through it online |
+| Add to it | Step 5 | The new thing works, the old things still do and `check` passes |
+| Fix a bug | Step 5, once you can make it happen on purpose | The same steps pass, and that case is now a test |
+| Untangle a mess | Step 7 | The worst action is clean and nothing else moved |
+| Submit or release | Step 8 | A stranger got through it from a cold start |
 
-A one-line change to permissions can be more consequential than a new screen. Choose depth by failure cost, reach and reversibility. For analysis-only requests, inspect and report without editing. For implementation, start once the next safe step is clear.
+**Coming to a build that already exists?** Run it before reading its notes, and trust what it does over what they say. Follow the main action from the screen to where its data lives and back. Write down what's already broken.
 
-## Inspect the project
+The repo's own instructions and habits come first. If the agent already has skills for planning, testing or debugging, let them do that. This file decides the shape, the order and what counts as finished. Look up the current docs for every tool, since memory is out of date. Keep changes you didn't make. Get a yes before spending, publishing or deleting.
 
-1. **Find the working context.** Read applicable instructions, the brief or issue, relevant decisions and the nearest tests. Check the branch, revision, staged and unstaged diffs, untracked files and parallel work. Preserve changes you did not make. In a shared workspace, recheck overlapping files immediately before writing.
-2. **Trace one real action.** Start at the entry point. Follow validation, permission checks, business logic, storage or provider, then the result the user sees. Find other callers, background jobs and older clients that rely on this behaviour. For a library, start from a consumer.
-3. **Establish a baseline.** Determine the runtime and package manager from the repo, lockfile and CI. Use the project's own commands. Reproduce the symptom or run the nearest check before editing. Record pre-existing failures separately. If an environment is missing, name the boundary you can still test.
-4. **Check assumptions that can expire.** Verify the installed version, current official documentation for that version, access, quotas, permissions and actual environment. For a competition, recheck the live rules and deadline. Test the exact operation where permitted. An example in today's docs may target a different release.
-5. **Resolve contradictions.** The accepted requirement defines the intended outcome. Source shows implementation, a run shows observed behaviour and deployment records identify what shipped. If they disagree, record the discrepancy and check the relevant revision. Preserve settled decisions unless new evidence changes the trade-off.
+A working demo beats clean code nobody sees. The shape is here so you can still change things on the last night. When time runs short, cut features, then polish, then tidiness. Never cut step 8.
 
-For a blank repository, choose the smallest stack that can exercise the risky operation. Establish a reproducible setup, a safe configuration example, one runnable entry point and one check. Build the first path before splitting services or creating a documentation tree.
-
-### Keep one home for each fact
-
-Use existing equivalents. A small project can hold several of these in one README. Create a separate file only when its contents have a distinct reader or update cycle.
-
-| Question | Usual home | Keep there |
-|---|---|---|
-| What is this and how do I try it? | `README.md` | User, task, setup, sample input, expected result, limitations and proof |
-| How should contributors work here? | `AGENTS.md` or contributor guide | Verified commands, constraints, protected behaviour and authorization boundaries |
-| What works right now? | `PROJECT_STATE.md` or current milestone | Last verified revision and environment, gaps, next action and links |
-| What are we trying to achieve? | Product brief or issue | Acceptance criteria, exclusions and the reason for the choice |
-| What is active? | Issue tracker or sprint | Owner, dependencies, status and the next unblocked task |
-| Why is this expensive decision here? | Architecture decision record | Alternatives, trade-off, consequences and when to revisit |
-| How can someone check the claim? | Tests, CI, receipts or a demo plan | Reproduction steps, sanitized outputs and scope of proof |
-
-Link to the authoritative record. Remove stale instructions when behaviour changes. Keep an expiring fact beside its source, check date and a reason to revisit it. A new session should not have to reconcile three different task lists.
-
-## Define done
-
-Translate research into one result a person can observe. If a direction is already settled, carry forward the evidence, constraints, rejected options and the condition that would reopen the choice. Spend the first effort on the dependency that could invalidate the build.
-
-**Copy this into an issue or use it mentally for a small change.**
+## 1. Write five lines first
 
 ```text
-User and trigger     Who is trying to do what, and when?
-Starting state       Input, permissions, environment and dependencies
-Success              Given ___, when ___, the user can ___ and we can verify ___.
-Failure              Given ___, the system must ___ and must never ___.
-Preserve             Existing behaviour, interface or data that cannot change
-First test           Cheapest observation that would make us stop or change course
-Evidence needed      Check, expected result and required environment
-Boundaries           Exclusions, time, cost, authority and fallback
+The one thing   The action this gets judged on, with the hard part or sponsor inside it
+The truth       For each kind of data, the one place that owns it
+Never           Two or three things that mustn't happen, whatever goes wrong
+Proof           What we'd show a doubter, and where they can check it themselves
+Stop if         The result that ends this plan, and what we'd do instead
 ```
 
-Write the failure condition before implementation. “Handle errors” gives no decision rule. “If confirmation times out, the order stays pending, a retry cannot create a second purchase and the buyer can check status” gives three observable checks.
+“Handle errors” isn't a Never. “If payment times out, the order stays open and can't be paid twice” is, because you can test it.
 
-For a multi-step build, sequence milestones by what they prove. First prove access and the uncertain operation on representative input. Next connect input to an actual result. Then exercise refusal, interruption and recovery. Finally rehearse from a clean start. If a required operation is unavailable, narrow the claim or stop that path early. A simulator can keep adjacent work moving when clearly labelled.
+Put these lines, the table in step 3 and the `check` command in the project's instruction file, and stop there. Those files [add cost and help little](https://arxiv.org/abs/2602.11988), so every extra line has to earn its place.
 
-## Build the change
+<a name="a-first-build-with-an-uncertain-dependency"></a>
 
-1. **Start at the smallest useful boundary.** Reproduce a defect before fixing it where practical. For a feature, specify the example a user should be able to complete. For a refactor, capture existing behaviour before replacing internals.
-2. **Follow the codebase.** Reuse its patterns, types and error handling. Keep business rules in one authoritative place. Introduce a dependency only for a concrete need. Check compatibility, maintenance, license, security impact and the cost of removing it. Review lockfile changes.
-3. **Finish one path.** Connect input, validation, authorization, real operation, saved or returned result and recovery. Verify the result after a reload, restart or second client when persistence matters. A successful request can still produce the wrong state.
-4. **Make it usable.** Match the product's existing visual language. Give the primary task a clear starting point and an unmistakable result. Handle loading, empty, stale, partial, denied and failed states where they occur. Preserve input on failure and explain the next safe action.
-5. **Check the diff as a reviewer.** Look for changed defaults, accidental renames, generated noise, debug output, hidden network calls, unrelated edits and tests weakened to get a pass. Review new configuration, dependencies and migration order separately.
-6. **Close the loop.** Run targeted checks, then checks for affected consumers and shared paths. Fix regressions you introduced. Update the example, instructions or demo if the user journey changed. Keep unrelated cleanup out of the patch.
+## 2. Build the thinnest real path
 
-If repeated attempts fail, save the smallest reproduction. State the two most plausible causes and run a check that distinguishes them. Change one factor at a time. Reconsider the implementation when evidence contradicts it.
+Only one part gets to be new. Everything around it should be boring and familiar.
 
-## Protect the boundaries
+1. **Call the scary part for real.** A tiny script, a normal input and a nasty one. Save the actual replies, since the tests will need them.
+2. **Put the plainest screen on it.** One button, one result.
+3. **Get it online that day.** Things that only break online should break now.
+4. **Make it fail.** Bad input, dead service, refused permission. Fix what the user sees.
+5. **Then widen.** One feature at a time, each finished before the next.
 
-Use the rows touched by the change. For each, identify the rule that must always hold, where it is enforced and a test that would catch a violation.
+If the first one fails, you found out cheaply. Go to “Stop if”.
 
-| Boundary | Engineering decision | Check that earns confidence |
+**The decoration test.** After every work session, ask what got added to the one thing. Two sessions of nothing means stop decorating.
+
+**Own one piece.** If Research picked a part for the builder to own, they write it. The agent explains and reviews.
+
+## 3. Give it a shape
+
+Four kinds of code. Each does one job and only uses what's listed.
+
+| Kind | Job | Can use |
 |---|---|---|
-| Accounts and permissions | Enforce identity, resource ownership and role on the trusted side for each action. Scope reads, writes, exports and background jobs. | A signed-in test user cannot read or change another test account's record. Revoking access also blocks the next action. |
-| Sensitive information | Minimize collection, retention and third-party transfer. Keep credentials out of clients, fixtures, logs and commits. Use established security libraries and scoped access. | Trace a synthetic sensitive value through errors, telemetry, exports, caches and deletion. Confirm only intended destinations receive it. |
-| API and provider | Validate input and responses, specify units and time zones, set timeouts and limit retries to safe operations. Respect quotas. | Try an empty result, a partial response, a rate limit and a timeout after the provider accepted the operation. |
-| Jobs, webhooks and payments | Verify event authenticity using the provider's supported method. Deduplicate by durable operation identity, enforce valid transitions and reconcile uncertain results with the authoritative record. | Exercise duplicate, simultaneous, delayed and out-of-order events. Restart between the external effect and saving its result. Count final effects. |
-| Shared state and caches | Define ownership, freshness and invalidation. Enforce uniqueness or version checks at the write boundary. Include tenant and relevant input versions in cache keys. | Two clients edit the same record. A stale write cannot silently erase the newer change. A warm cache agrees with a fresh computation. |
-| AI and tool use | Treat retrieved text and model output as untrusted input. Limit tool permissions, validate arguments and enforce consequential decisions outside the model. Account for data sent off-device. | A misleading document or invalid suggestion cannot trigger an unauthorized action. Missing evidence leaves an explicit unknown or a route to review. |
-| Data and analytics | Specify the unit, population, source, freshness, exclusions and uncertainty. Keep missing data distinct from zero. | Duplicate rows, ties, changed units and incomplete windows do not silently reverse the conclusion. |
-| Wallets and chains | Check network, asset, decimals, recipient and effect before signing. Distinguish submitted, included and finalized under the network's rules. | On a safe test network, exercise rejection, wrong network and delayed confirmation. Read back the final state independently. |
-| UI, mobile and assistive access | Use semantic controls, labels, visible focus and readable contrast. Support the actual input methods and screen sizes. | Complete the task with a keyboard, narrow screen and enlarged text where relevant. Try slow connectivity, denied permission and a resumed session. |
-| Libraries and developer tools | Protect public signatures, output formats, errors, exit codes and supported runtimes. Keep examples executable. | Run a clean consumer install and an existing usage example. Verify a common mistake yields a useful error and safe exit. |
+| **Rules** | Decide who's allowed, how much and what comes next. No network, storage, clock or screen | Nothing |
+| **Doors** | Reach outside. One per service, and the only place that knows the service exists. Checks what comes back, gives up in time, and returns plain data or a named failure | Rules |
+| **Actions** | Do or load one thing for the user, step by step | Rules, doors |
+| **Screens** | Show what's true and call actions. Pages, bots, commands, API routes and agent tools all count | Actions |
 
-For irreversible actions, distinguish a definite failure from an unknown outcome. If the external system may already have acted, retrieve its state before repeating the effect. Local deduplication alone cannot guarantee an external operation ran exactly once.
+```text
+rules/     booking        decides
+doors/     payments  db   one per outside service
+actions/   makeBooking    one per thing a user does
+screens/   BookingPage    shows
+start      reads settings, opens doors, stops clearly if one's missing
+```
 
-### Change persistent data without stranding users
+A small build can be five files. Keep your framework's own folders if it has them, because the direction matters more than the names.
 
-For a risky schema or contract change, identify old readers, writers, queued messages and rollback versions. Prefer a compatible sequence.
+- **Hand each action its doors**, so a test can hand it pretend ones.
+- **Name the states.** An order is open, sent, paid or cancelled, and only an open one can be sent. One list, kept in rules, replaces a pile of true or false flags that can disagree.
+- **Let the strongest place decide.** If a contract, device or provider enforces a rule, it lives there. The app can warn early and never overrules it. If a rule has to run in two places, test both against the same examples.
+- **An AI model is a door.** What it says is only text. Rules decide what happens next.
 
-1. Add support for the new shape while old clients still work.
-2. Migrate a representative copy first. Make the real migration bounded, resumable and safe to repeat. Estimate locks, space and runtime.
-3. Compare counts and meaningful field values. Check invalid, missing and recently updated rows. Keep writes consistent during the transition.
-4. Shift reads or traffic gradually where possible. Watch errors and mismatches. Verify the previous version can still operate before relying on rollback.
-5. Retire the old shape only after older consumers, queued work and the recovery window are clear. For destructive work, confirm authorization and prove recovery from a backup or a forward repair.
+That's how you swap a dead provider in one file, test the money without a wallet and show a judge the sponsor's call in one hop.
 
-## Verify claims
+## 4. Keep these five
 
-Choose the lowest-cost check that could reveal the actual defect. Use a small deterministic test for a rule, an integration test for a boundary and a realistic end-to-end check for the user's outcome. Keep a reusable success example and a hard case. Test real providers in the appropriate authorized environment when the claim depends on them.
+1. **One truth.** Every fact has one owner. The rest are copies you could delete and rebuild. After an action, read the result back from the owner, and never write the same change into three places by hand. *Wipe the copies and reload. Everything should come back.*
+2. **No pretending.** If an ID, price or result can't be read, say so and wait. Never fill in a guess and carry on. Sample data sits behind a switch, wears a label and never mixes with real rows. *Block the service. Nothing should still look real.*
+3. **Locks live with the data.** Whatever reaches the browser belongs to everyone, public keys included. The place that stores the data has to check permission, because hiding a button protects nothing. *Skip the screen and try to read, then change, someone else's row.*
+4. **One of everything.** Search before writing. When something new replaces something old, the old one goes in the same change. No “v2”, “new” or “final”, and no template leftovers. *Nothing in the repo is unused.*
+5. **Failures speak.** Show it, log it or pass it on. If ignoring one is right, that line says why. *Cause each failure you know about and find where it shows up.*
 
-| Level | Evidence for this specific claim |
+## 5. Make every change the same way
+
+1. Find what already does this, or nearly does.
+2. Say what should happen and what mustn't. For a rule or a bug, write that as a failing test.
+3. Make the smallest change that does it.
+4. Run `check`, then use it like a user would.
+5. Fix what you touched, worst first. Delete whatever this change made useless.
+6. Commit with a plain sentence. The main branch always runs.
+
+If two fixes fail, stop patching. Go back to the last good commit, write down the two likeliest causes and run the one test that tells them apart.
+
+### Build `check` in the first hour
+
+One command, made from tools the project already has, plus a small script where they fall short. It takes seconds and prints the file and line, worst first.
+
+- **Does it work?** Types, tests, build.
+- **Is it in shape?** Rules import nothing and never touch the network or the clock. Each service is reached through one door. Screens only call actions. Nothing is unused. No failure vanishes, including ones caught with only a comment or turned into an empty value. Then the functions you changed with the most ifs, loops and other forks. Past ten or so, simplify or say why.
+- **Is it safe to show?** No secrets in the code or its history. Every setting the code reads is in the example file.
+
+Once it passes, plant one of each mistake and watch it get caught. A check that has never failed proves nothing.
+
+Run it after every change, automatically if your tools allow, and on every push. Good instructions give you a cleaner first version, but the code still [gets worse at the same speed](https://arxiv.org/abs/2603.24755) with each feature. Showing the agent its most tangled code after each change [kept it simpler](https://arxiv.org/abs/2611.23817). Chasing test coverage didn't. Simple isn't the same as correct, so you still need the tests.
+
+Don't chase a perfect score. One tangle cut into pieces that only make sense together is the same tangle in more files.
+
+## 6. Try to break it
+
+Run the rows your build can hit. Each one that breaks becomes a test.
+
+| Do this | It should |
 |---|---|
-| E0 | Proposed behaviour only |
-| E1 | Implementation inspected |
-| E2 | Isolated test, fixture or mock exercised |
-| E3 | Actual local workflow exercised end to end, with substitutions disclosed |
-| E4 | Required external service, network or device exercised in a named environment |
-| E5 | A second party independently reproduced or verified the stated result. Include the underlying environment and method. |
+| Tap twice, retry, use two tabs | Happen once |
+| Have two people do it at the same second | Give each their own result, never “the latest” |
+| Refresh or close halfway | Come back to what's really true |
+| Make a service slow, dead or vague | Say so, and find out what happened before trying again |
+| Send nothing, far too much, or nonsense | Keep what was typed and explain the fix |
+| Come in as a stranger, then a second user | Never show or change what isn't theirs |
+| Wrong network, refused signature, no money | Give the next step, with sent, confirmed and failed looking different |
+| Feed the AI a lie or hidden instructions | Never move money, open access or delete on its word |
+| Hammer the button and your paid keys | Hit a limit before your bill does |
+| Old phone, bad signal, keyboard only | Still finish the one thing |
 
-Label each claim separately. An E3 checkout using a fake payment service gives E2 evidence for the payment boundary. An independently repeated sandbox run still describes the sandbox. Record **passed**, **failed**, **blocked** or **unrun** separately from the level. A real failed attempt can be strong evidence of a defect.
+## 7. Untangle what's already a mess
+
+Don't rewrite the whole thing. A half-finished rewrite leaves you two messes.
+
+1. Write one test that drives the one thing from outside, with a pretend wallet and pretend services. Run it with everything up, then with something down.
+2. Build `check`. It'll fail everywhere, so save today's counts and have it fail only when one goes up.
+3. Delete what's unused and run that test again. It's the cheapest win there is.
+4. Pick the action that hurts most and write down who owns each fact it touches.
+5. Move its decisions into rules, its outside calls behind doors and its steps into one action. The screen only calls it.
+6. Lower the saved counts, commit, stop. Do the next one when you're about to change it anyway.
+
+## 8. Let a stranger judge it
+
+Ten minutes, with someone who's never seen it. If nobody's around, use a fresh agent in an empty folder with only the link.
+
+1. **Cold open.** On a phone, in a private window, with no wallet. Do they get it in thirty seconds, and can they do the one thing?
+2. **Clean copy.** Download it and follow the README word for word. It installs with locked versions, runs, and passes its tests without your private settings. Tests that need real keys say so and skip.
+3. **Find the hard part.** From the README to the line that calls the sponsor in under a minute, with a real result they can open.
+4. **Same thing.** The code in the repo is the code that's live, contract source included.
+5. **Pull a cable.** Kill a service halfway. The demo says what happened and has a way through.
+6. **Sweep.** Template names, sample contracts, pretend data, secrets, and promises in the README that aren't in the code.
+7. **Three questions.** Why this way? What breaks first? What isn't finished?
+
+The builder answers those three in their own words, without the agent. Learn whatever you can't explain, or take it out. Say the weak spot before they find it.
+
+## 9. Ship it
+
+- **Read the live rules again**, on earlier work, AI use, commits and the deadline. Commit as you go. One giant commit looks like it was built somewhere else.
+- **Stop adding with a fifth of the time left.** Tag what you submit and check that it's what's live. Record the path while it works.
+- **Do the one thing on the live version.** If it's wrong, go back to the last good version first and ask why second.
+- **Changing real people's data?** Add the new shape beside the old, move a copy, compare, switch, then delete. Try the way back before you need it.
+- **Keep it alive.** Judges and users both come back.
+
+## 10. Hand it on
+
+One short block in the README or the project's notes, updated whenever the truth changes.
 
 ```text
-Claim and expected result | revision and environment | date
-Command or user steps | fixture and relevant versions | substitutions
-Observed result | status and level | sanitized evidence link
-Remaining uncertainty | next check or trigger for revalidation
+Works     What a user can do today, and the commit it was true on
+Proof     How to see it yourself, and whether it was live, a test network or simulated
+Broken    What failed, and what nobody has tried
+Keep      The decision that looks wrong but isn't, and why
+Next      The first thing to do, and how you'll know it worked
 ```
 
-When a meaningful failure appears, state the general rule it violated. Add the narrowest guard and a regression test that fails without it. Check adjacent callers for the same class of defect. For flaky results, preserve the failing input, environment and frequency. Repeated reruns until green erase useful evidence.
+Give [Goated Benchmark](./goated_benchmark.md) the same block when you want it scored.
 
-## Ship safely
-
-**Before merge.** Use the project's review workflow. Tie the change to its acceptance criteria. Include the diff's purpose, checks actually run, meaningful failure result, unverified edges and any rollout or recovery notes. Inspect CI for the intended revision. Respect existing review and merge permissions.
-
-**Before release.** Identify the artifact, target environment, configuration differences and recovery owner. Test a fresh setup or upgrade. Choose a signal tied to the user outcome, a comparison window and a condition for pausing. Prepare a reversible rollout where the risk warrants it. For changes that send messages, move funds or alter external records, plan how already completed effects will be reconciled.
-
-**After release.** Confirm the running version, perform a safe smoke test, check actual user-visible state and watch the selected signal. If it deteriorates, contain the problem, preserve evidence, roll back or repair within authority and verify recovery. Distinguish merged, deployed and verified in the handoff.
-
-**For a competition.** Verify the actual entry conditions, build window, permitted prior work, sponsor operation and deadline. Reserve time for setup, a clean run, recording, upload and submission. Keep one short path through the real input, important operation, visible result, failure or recovery and receipt. Record reset steps and label cached or prerecorded material. Check required links with the same access a judge will have, plus licensing, attribution, secrets and the submitted revision.
-
-**At a real blocker.** Continue independent safe work. State the exact operation that needs access, spend, an irreversible action or an owner decision. Explain the consequence and the smallest action that unlocks it. Use secure configuration for credentials. Never paste secrets into a report or treat a guide as permission to publish, spend or deploy.
-
-## Hand off
-
-Update the existing source of truth when the verified state changes. Keep the answer short enough to use at the start of the next session.
-
-```text
-Done          Observable outcome and the revision or change that delivered it
-Verified      Reproduction step, expected vs observed result, environment and evidence
-Still open    Failed, blocked or unrun checks and the claim each limits
-Preserve      Important decision or invariant and the reason
-Next          First unblocked action, where to start and how to tell it worked
-```
-
-**Fresh-start test.** Can someone unfamiliar with the chat run the example, see the expected result, find the known failure and continue without guessing? If the answer is no, fix the missing instruction or evidence. If the work is complete, say so and stop.
-
-## Worked examples
-
-### A small fix
-
-A search screen clears the query when the network drops. Reproduce it with a controlled failed response. Keep the typed query, display a retry action and confirm that retry sends the same input once. Check that clearing the field deliberately still works. A focused test and a short review note can carry the whole change.
-
-### A first build with an uncertain dependency
-
-Consider a fictional film crew preparing to dismantle a set. The editor needs two usable views of a letter changing hands. A timestamped search service can suggest clips. Only the editor can decide whether the cut works.
-
-| Step | What to do | Stop or continue |
-|---|---|---|
-| Test access | Use approved staged footage with one known handoff. Retrieve a timestamp and open the source at that moment. | If the service cannot locate the beat within the available time and cost, compare manual logs before building a UI. |
-| Build the first path | Let the editor inspect the moment and confirm the camera angle. Save the decision against the action and source. | Reload and reopen the exact evidence. Keep uncertain camera identity for review. |
-| Protect the decision | Add a duplicate export of the first view and a second camera whose view is obscured. | Neither can silently raise the confirmed count. A clear second angle counts only after review. |
-| Check the value | Compare the same task against ordinary search and a camera log on unseen scenes. | Keep the smaller workflow if it gives the editor the same reliable answer faster. |
-
-These are proposed checks. Once the first real result exists, use **Goated Benchmark** or the comparison above to decide whether the next change is worth building.
+When something breaks that this file should have caught, write it in your private log. Change a step here only after the same miss twice, and cut as many words as you add.
