@@ -5,7 +5,7 @@ description: Use when choosing a hackathon, finding or challenging an idea, chec
 
 # Goated Research
 
-**Version 4.0 · 28 December 2026**
+**Version 4.1.1 · 29 December 2026**
 
 > A judge should recognise the problem in ten seconds and never see the answer coming.
 
@@ -37,17 +37,17 @@ Then read the last two rounds of winners and say what this event pays for. The p
 
 **Tends to lose.** Only guarding, scoring or proving something. Needing a crowd before it works. Several trendy ideas glued together.
 
-Finish with **enter**, **this track only** or **skip**.
+Finish with **enter**, **this track only** or **skip** before pitching anything.
 
-## 2. Start with what just shipped
+## 2. Read the docs, then what just shipped
 
-Sponsors build hackathons around what they want people to try next. Open their changelog, release notes, repos, docs, prize page and workshop videos. List what shipped in the last 90 days, with dates and links.
+**Read the company's own docs for every product we'd build on, before any idea.** That covers the sponsor, the chain and anything in between. Write down what each one can do, what it can't, what's test-only, what it costs and who it shuts out, with links. Summaries and other entries don't count. If the docs and the code disagree, trust the code and say so.
+
+Sponsors build hackathons around what they want people to try next. Open the changelog, release notes, repos, prize page and workshop videos too. List what shipped in the last 90 days, with dates and links.
 
 For each one, finish the sentence “Until now, nobody could ___.” Star anything newer than their last hackathon, or that their own starter kits don't use yet. Then look for the limit. What's the most this can do that nobody has shown?
 
 Run the newest example before planning around it, because new tech breaks. Note what's still in beta and what we'd fall back to.
-
-New isn't enough by itself. It has to do the hard part.
 
 | Level | What the sponsor's tech does | Call |
 |---|---|---|
@@ -58,13 +58,13 @@ New isn't enough by itself. It has to do the hard part.
 
 **Pull the plug.** Take the sponsor out, keep the rest running and write down what the user can still do. If that's most of the product, it's a bolt-on. A check added just to make the app break doesn't count.
 
-**Say it in one sentence.** If the sponsor's tech isn't needed in it, go back.
-
 **Leave them something.** A bug report, a fix or a piece other builders can pick up.
 
 ## 3. Burn the obvious list
 
-From the fresh search, write down the fifteen ideas most entrants, and any AI, would pitch for this brief. Use the organiser's examples, the event's name, the starter kits, the entries already in and whatever the last two rounds were full of.
+From the fresh search, write down the fifteen ideas most entrants, and any AI, would pitch for this brief. Use the event's name, the starter kits, the entries already in and whatever the last two rounds were full of.
+
+**Learn from the organiser's examples, never build on them.** Hundreds of entrants and their AIs read the same page. Write down what the examples share, such as who they're for, what moves and which part of the product they lean on. Keep that lesson and burn the examples, twists included.
 
 If your own first ideas include an agent paywall, a spending guard, a receipt, a trust score or a chat box over a dashboard, they go on it too.
 
@@ -74,49 +74,49 @@ An idea that arrives straight away has arrived for everyone.
 
 ## 4. Find ideas in real places
 
-Finish one source before opening the next. Every idea carries a link or a named moment it came from.
+**Complaints come first.** Get two real ones from this month, the builder's or their clients', before pitching anything. Check they lived it, because a story from a campaign or someone else's post doesn't count.
 
-1. **The new capability.** Take a starred item from step 2. Who would want exactly that, and what do they do today?
+Then finish one source before opening the next. Every idea carries a link or a named moment.
+
+1. **The new capability.** Take a starred item from step 2. Which complaint does it end, and what do people do today?
 2. **Ordinary people.** Walk through the Tuesday of eight random jobs. What gets copied by hand, done twice, lost or found out too late?
-3. **Our own lives.** Ask the builder for two real complaints from this month, theirs or their clients'.
-4. **Unfinished business.** Find a build that stopped short. What was in its way, and has something new removed it?
-5. **A move from elsewhere.** Take a recent winner from a different kind of event. Write its move in one line, covering what goes in, the surprising thing that happens and what comes out. Give that move a new job.
+3. **Unfinished business.** Find a build that stopped short. What was in its way, and has something new removed it?
+4. **A move from elsewhere.** Take a recent winner from a different kind of event. Write its move in one line, covering what goes in, the surprising thing that happens and what comes out. Give that move a new job.
 
-Look for play and beauty as hard as you look for pain. Then push apart any two that feel alike, and make each one bolder while it's still real.
+Look for play and beauty as hard as you look for pain, and make the idea bolder while it's still real.
 
 ## 5. Steal like a professional
 
-Search by what a build does, whatever it's called. Try this event's gallery, then [ETHGlobal](https://ethglobal.com/showcase), [Devpost](https://devpost.com/software/search), [Colosseum](https://colosseum.com/arena/projects/explore), [HackQuest](https://www.hackquest.io/projects), DoraHacks, GitHub and wherever this crowd posts now. Follow each site's rules on scraping. A company doing something similar proves it's possible and is never a reason to drop an idea.
+Search by what a build does, whatever it's called. Try this event's gallery, then [ETHGlobal](https://ethglobal.com/showcase), [Devpost](https://devpost.com/software/search), [Colosseum](https://colosseum.com/arena/projects/explore), [HackQuest](https://www.hackquest.io/projects), DoraHacks, GitHub and wherever this crowd posts now. Follow each site's scraping rules. A company doing something similar proves it's possible.
 
 | | They do it the same way | They do it another way |
 |---|---|---|
 | **Same job as ours** | Dead, unless we start where they stopped | Only if ours fixes what their users complain about |
 | **Different job** | The steal. Take the move, change the job, credit it | Go |
 
-If someone already did it better than we could by the deadline, the smaller version is off the table. Open the code of the closest one or two. Write down what they left broken, what we're taking and what we're doing differently.
+If someone already did it better than we could by the deadline, drop it. Open the code of the closest one or two and write down what they left broken, what we're taking and what we're changing.
 
-Then ask what has shipped since they built it. That gap is often the way in.
-
-## 6. Six questions
+## 6. Seven questions
 
 1. **Is it good, or just unbuilt?** Say why someone wants it, or would show a friend, without “first”, “new” or “nobody has”.
-2. **Would the first person use it on a normal day?** Name them, the moment and what they do now. It has to work before anyone else joins and without a new habit.
+2. **Would the first person use it on a normal day?** Name them, the moment and what they do now. It has to be open to them where they live and work before anyone else joins. If they need a new habit, or a payer, shop or website has to change something, it's a no.
 3. **Does it die without the sponsor?** It has to be Engine or Ground. Skip this if there's no sponsor.
 4. **Does it do something, or only judge?** If it only judges, run it on something that really happened and show the loss it would have stopped. No catch, no build.
 5. **What changes on screen, or in the room?** One moment, under ten seconds, that a judge would describe to a friend.
 6. **Can we finish it?** With the hours, skills and money we have.
+7. **Do the sums hold?** Run one normal use with real prices and every fee, then the worst case. If the promise breaks when a price drops, it's a no.
 
-All six count for a main prize. On a sponsor track, question 3 decides and the rest are warnings.
+All seven count for a main prize. On a sponsor track, question 3 decides and the rest are warnings.
 
 A no means rework it or test it. In testing, these questions turned away some real finalists, so if the builder loves an idea they reject, test it.
 
-If nothing survives, go back to step 4 with different sources. Never pad the list. When the builder says no, find which question failed and change the source, since rewording gives you the same idea again.
+If nothing survives, go back to step 4 with different sources. When the builder says no, find which question failed and change the source, since rewording gives you the same idea again. After two nos in a row, stop pitching. Ask what they'd use, or call it a skip.
 
 <a name="5-run-the-smallest-decisive-test"></a>
 
 ## 7. Test the scary bit first
 
-What single thing would sink this if it turned out false? With new tech, it's often whether the thing works yet. Try that first, with a normal input and a nasty one. Decide beforehand what counts as working and when to stop. Label what was real, simulated or planned. Never spend money or publish anything private to prove a point.
+What single thing would sink this if it turned out false? Try that first, with a normal input and a nasty one. Decide beforehand what counts as working and when to stop. Label what was real, simulated or planned. Never spend money or publish anything private to prove a point.
 
 Then call it. **Build** when the questions hold and the scary bit worked. **Test first** when one unknown could flip it. **Narrow** when one part is clearly strong. **Drop** when someone did it better, the sponsor is a bolt-on or the hours don't fit.
 
@@ -128,7 +128,7 @@ Say it out loud, then search the step 5 galleries, X and app stores. Finish “I
 
 ## 9. Hand it back
 
-Lead with the pick and why. Three ideas at most. A blank line means that idea isn't ready.
+One idea, never a menu. Lead with why. A blank line means it isn't ready.
 
 - **Name and one sentence**, sponsor's tech included
 - **Why now.** The release that makes it possible, with its date and link
@@ -136,7 +136,7 @@ Lead with the pick and why. Three ideas at most. A blank line means that idea is
 - **On screen.** The ten seconds a judge remembers
 - **Sponsor.** The level, and what dies when the plug is pulled
 - **Closest build.** Link, result, and what we take or fix
-- **Could kill it.** The best argument against, and the first test with a time limit
+- **Could kill it.** The best argument against, the sums from question 7, and the first test with a time limit
 - **Yours to own.** One harder technical piece for the builder to make and explain
 - **Came from.** The source in step 4
 
