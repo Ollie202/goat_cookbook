@@ -1,11 +1,11 @@
 ---
 name: goated-demo
-description: Use when recording, voicing, joining or resuming a demo video of a working app, such as a hackathon walkthrough. Covers scripted browser recording with Playwright, Cartesia voiceover, wallet, phone and game clips, and the final MP4.
+description: Use when recording, voicing, joining or resuming a demo video of a working app, such as a hackathon walkthrough. Covers scripted browser recording with Playwright, a test wallet for onchain apps, Cartesia voiceover, clips you film yourself and the final MP4.
 ---
 
 # Goated Demo
 
-**Version 1.0 · 1 January 2027**
+**Version 1.1 · 1 January 2027**
 
 > Show the real app doing the one thing, at a speed a stranger can follow.
 
@@ -23,9 +23,9 @@ description: Use when recording, voicing, joining or resuming a demo video of a 
 
 - **A walkthrough beats an AI-made video.** People want to see the app work.
 - **Headless Chromium is a browser with no window.** Chromium is the open browser Chrome is built on. Code opens your app in it, clicks, types and scrolls, and records what happens. The tool that drives it is [Playwright](https://playwright.dev/docs/api/class-screencast).
-- **It isn't your own Chrome.** It starts clean, with no logins, no extensions and no wallet.
+- **It isn't your own Chrome.** It starts clean, with no logins, no extensions and no wallet. The agent can add a test wallet with code.
 - **The script decides everything.** The browser only does what the script says, so read the script before anything gets recorded.
-- **The wallet clip is yours.** Record it yourself and have it joined in, only when the rules or the story need it.
+- **Skip the wallet popup.** Everyone knows what it looks like and it eats seconds. Show it only when the wallet part is the product or the rules ask for it, and record that clip yourself.
 
 ## 1. Pick who records each scene
 
@@ -33,17 +33,17 @@ description: Use when recording, voicing, joining or resuming a demo video of a 
 |---|---|
 | A web page anyone can open | The agent, with Playwright |
 | A page behind a normal login | The agent, after you sign in once in a window it opens. Use a demo account |
-| Connecting a wallet or signing | You, with a screen recorder and a test wallet |
+| Using the app with a wallet | The agent, with a test wallet added by code. Transactions go through on the testnet and no popup shows |
+| The wallet popup itself, when it has to be seen | You, with a screen recorder and a test wallet |
 | A phone app | You, with the phone's screen recorder |
 | A game | You, playing it, with the game's sound on |
-
-If most of the app sits behind the wallet, record the whole walkthrough yourself and let the agent do the voice and the joining.
 
 ## 2. Set up once per project
 
 - Keep it all in a `demo` folder and out of git, because it will hold large clips, a key and maybe a saved login.
 - Install Playwright and its Chromium inside that folder, so the app's own packages don't change. Install ffmpeg too. It does the joining.
 - For an AI voice, make a [Cartesia](https://cartesia.ai) key and put it in `demo/.env` as `CARTESIA_API_KEY`. Never paste it in a chat or commit it.
+- For an onchain app, have the agent make a brand new wallet, save its key straight into `demo/.env` as `DEMO_WALLET_KEY` without printing it, and tell you the address. Fill it from a testnet faucet. Never use your deployer, because it can control your contracts, or any wallet that holds real money.
 
 ```text
 demo/
@@ -119,7 +119,62 @@ await browser.close();
 - **Make small things big.** If text is hard to read at phone size, zoom the page in and record again.
 - **Keep it real.** No fake results. If you cut a long wait, say so on screen. Label testnet and sample data.
 
-**For the clips you record yourself:** record at 1920 by 1080 if you can, turn notifications off, close other tabs, and use a test wallet with nothing in it that matters. Never show a recovery phrase or private key. Hold still for two seconds at the start and end, then save the clip in `clips` with its scene number.
+### Add a test wallet
+
+The app sees a normal wallet, and it approves by itself. The key stays in the recording script, and the page only gets the address and the results.
+
+This one is for EVM chains and uses [viem](https://viem.sh). Write it in the `demo` folder instead of installing a small wallet package you don't know, since that package would get the key. Use the same idea with the wallet standard of any other chain.
+
+```js
+import { createWalletClient, http } from 'viem';
+import { privateKeyToAccount } from 'viem/accounts';
+
+export async function addTestWallet(page, chain, key) {
+  if (!chain.testnet) throw new Error('Testnets only');
+  const account = privateKeyToAccount(key);
+  const wallet = createWalletClient({ account, chain, transport: http() });
+
+  await page.exposeFunction('demoWallet', async ({ method, params = [] }) => {
+    if (method === 'eth_accounts' || method === 'eth_requestAccounts') return [account.address];
+    if (method === 'wallet_switchEthereumChain') {
+      if (Number(params[0].chainId) !== chain.id) throw new Error('Wrong network');
+      return null;
+    }
+    if (method === 'personal_sign') return wallet.signMessage({ message: { raw: params[0] } });
+    if (method === 'eth_signTypedData_v4') return wallet.signTypedData(JSON.parse(params[1]));
+    if (method === 'eth_sendTransaction') {
+      const { to, data, value } = params[0];
+      return wallet.sendTransaction({ to, data, value: BigInt(value ?? 0) });
+    }
+    return wallet.request({ method, params });
+  });
+
+  await page.addInitScript(() => {
+    const provider = { request: (call) => window.demoWallet(call), on() {}, removeListener() {} };
+    const info = {
+      uuid: crypto.randomUUID(),
+      name: 'Test wallet',
+      icon: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>",
+      rdns: 'demo.testwallet',
+    };
+    const announce = () => window.dispatchEvent(
+      new CustomEvent('eip6963:announceProvider', { detail: Object.freeze({ info, provider }) }),
+    );
+    window.ethereum = provider;
+    window.addEventListener('eip6963:requestProvider', announce);
+    announce();
+  });
+}
+```
+
+- **Call it before `page.goto`**, with the app's testnet from `viem/chains` and the key from `demo/.env`. Then connect in the app and pick Test wallet.
+- **It refuses any chain that isn't marked as a testnet.** Keep that check, because it signs whatever the page asks for. Only open your own app with it.
+- **Do one full run first** to confirm the wallet has enough test money. Then wait for the real result on screen, the same as any other scene.
+- **Say it's a testnet** on screen or in the voice, and don't describe an approval the viewer can't see.
+
+### Record your own clips
+
+Record at 1920 by 1080 if you can, turn notifications off, close other tabs, and use a test wallet with nothing in it that matters. Never show a recovery phrase or private key. Hold still for two seconds at the start and end, then save the clip in `clips` with its scene number.
 
 ## 6. Join everything
 
