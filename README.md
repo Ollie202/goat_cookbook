@@ -1,15 +1,16 @@
 # Goat Cookbook
 
-**Four reusable guides for choosing, building, evaluating and presenting software** · Updated 27 December 2026
+**Five reusable guides for choosing, building, evaluating, presenting and recording software** · Updated 1 January 2027
 
-Start with the decision in front of you. Each guide works independently. If the idea is settled, start with Foundation. If the product already works and you want an honest assessment, start with Benchmark. When you have a result worth showing, use Presentation.
+Start with the decision in front of you. Each guide works independently. If the idea is settled, start with Foundation. If the product already works and you want an honest assessment, start with Benchmark. When you have a result worth showing, use Presentation. When it's time to record it, use Demo.
 
 | I need to… | Open | What I should get back |
 |---|---|---|
 | Find an original idea or challenge one | [Goated Research](./goated_research.md) | A decision, the strongest alternative, what depends on the sponsor and the first test |
 | Start a repo, fix a bug or continue a build | [Goated Foundation](./goated_foundation.md) | A working change, evidence of success and failure handling, and a clear handoff |
 | Know whether a change helped or a product is ready | [Goated Benchmark](./goated_benchmark.md) | A verdict, evidence, blockers and the few improvements worth making |
-| Make a product demo or write a launch post | [Goated Presentation](./goated-presentation/SKILL.md) | A story built around one visible result, with timed shots, narration and launch copy as needed |
+| Plan a product demo or write a launch post | [Goated Presentation](./goated-presentation/SKILL.md) | A story built around one visible result, with timed shots, narration and launch copy as needed |
+| Record the demo and turn it into a video | [Goated Demo](./goated-demo/SKILL.md) | A script you approve, a recorded walkthrough with voiceover and one MP4 |
 
 ## Use it in a project
 
@@ -49,6 +50,12 @@ For a smaller job, ask for the one thing you need.
 
 > Use Goated Presentation. Write one X post in my voice for this clip. Give people a reason to press play, include one detail they can check and keep it under 240 characters. Return just the post.
 
+### Record the demo
+
+[Goated Demo](./goated-demo/SKILL.md) also works as a single file. For Claude Code, copy the `goated-demo` folder into your project's `.claude/skills/` directory, then use `/goated-demo`.
+
+> Use Goated Demo on this app. The demo is for [hackathon], the limit is [length], and the rules are at [link]. Write the script first and stop so I can read it. Once I say yes, make the voice, record the scenes, tell me which clips I need to record myself, and join everything into one MP4.
+
 ## Pass work between guides
 
 Carry forward only what the next decision needs. Use the existing issue, review or project notes.
@@ -59,9 +66,10 @@ Carry forward only what the next decision needs. Use the existing issue, review 
 | Foundation → Benchmark | Revision, environment, acceptance criteria, reproduction steps, important failure, evidence and known gaps |
 | Benchmark → Foundation | The failing case or decisive unknown, smallest useful change, what to preserve and how to retest |
 | Benchmark → Presentation | The verified change, one difficult case, what was simulated, the exact capture to use and any limits on the claim |
+| Presentation → Demo | The approved words, the screen action for each scene, the time limit and the clips only you can record |
 | Benchmark → Research | The observation that invalidated the premise and what evidence would justify reopening it |
 
-**Carry one decision across the four guides.** [Check the central claim](./goated_research.md#5-run-the-smallest-decisive-test), [build the first workflow](./goated_foundation.md#a-first-build-with-an-uncertain-dependency), [test the result](./goated_benchmark.md#test-the-claim) and [show the change](./goated-presentation/SKILL.md#3-build-the-cut-around-the-proof) using the same input.
+**Carry one decision across the guides.** [Check the central claim](./goated_research.md#5-run-the-smallest-decisive-test), [build the first workflow](./goated_foundation.md#a-first-build-with-an-uncertain-dependency), [test the result](./goated_benchmark.md#test-the-claim) and [show the change](./goated-presentation/SKILL.md#3-build-the-cut-around-the-proof) using the same input.
 
 ## Keep it useful
 
