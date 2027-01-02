@@ -5,7 +5,7 @@ description: Use when starting, continuing, fixing, untangling or shipping a bui
 
 # Goated Foundation
 
-**Version 2.0 · 28 December 2026**
+**Version 2.1 · 2 January 2027**
 
 > A stranger should be able to run it, poke it and change it without asking you anything.
 
@@ -92,6 +92,12 @@ That's how you swap a dead provider in one file, test the money without a wallet
 3. **Locks live with the data.** Whatever reaches the browser belongs to everyone, public keys included. The place that stores the data has to check permission, because hiding a button protects nothing. *Skip the screen and try to read, then change, someone else's row.*
 4. **One of everything.** Search before writing. When something new replaces something old, the old one goes in the same change. No “v2”, “new” or “final”, and no template leftovers. *Nothing in the repo is unused.*
 5. **Failures speak.** Show it, log it or pass it on. If ignoring one is right, that line says why. *Cause each failure you know about and find where it shows up.*
+
+### Smart contracts
+
+- Before writing tokens, transfers, permissions or cryptography, check established libraries for the target chain. Prefer compatible, audited releases of [OpenZeppelin Contracts](https://docs.openzeppelin.com/contracts/) for Solidity, [OpenZeppelin Stellar Contracts](https://docs.openzeppelin.com/stellar-contracts/) for Soroban, or an equivalent. Pin the version, import without modifying the library, and check its audit scope and chain compatibility. Explain any custom replacement.
+- Give contracts only the privileges they need. Test unauthorized calls, accounting and balance invariants, double settlement, reentrancy where applicable, and recovery. An audited dependency does not make the assembled contract audited.
+- For a deployed contract, link the network, address, matching source and reproducible tests in the project notes. Verify the source on a block explorer where supported. Disclose privileged roles, upgrade powers, audit status and known limitations.
 
 ## 5. Make every change the same way
 
