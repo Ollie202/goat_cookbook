@@ -1,11 +1,11 @@
 ---
-name: goated-presentation
+name: goated-script
 description: Create or critique product demo videos, hackathon presentations, launch clips, storyboards, voiceovers, live pitches, X posts and threads. Use when turning a build, footage, a reference film, a rough script or a product update into a story people can follow and verify.
 ---
 
-# Goated Presentation
+# Goated Script
 
-**Product demos and launch writing · Edition 1 · 27 December 2026**
+**Product demos and launch writing · Edition 1.1 · 2 January 2027**
 
 > Pick the moment someone would rewind. Design the opening so they know why it matters when it arrives.
 
@@ -15,7 +15,7 @@ Use this file on its own. Inspect the product, recording, brief and prior decisi
 
 **Reusable brief**
 
-> Use Goated Presentation on [product, project folder, URL or clips]. Make [deliverable] for [audience] within [runtime or post limit]. I want them to [action]. The strongest evidence I have is [example or recording]. Match [voice or brand]. Keep [constraints]. Choose the strongest angle and deliver the finished work. Flag anything I still need to capture.
+> Use Goated Script on [product, project folder, URL or clips]. Make [deliverable] for [audience] within [runtime or post limit]. I want them to [action]. The strongest evidence I have is [example or recording]. Match [voice or brand]. Keep [constraints]. Choose the strongest angle and deliver the finished work. Flag anything I still need to capture.
 
 Infer missing fields when safe. Ask only for a missing fact that changes the story, a hard constraint or essential access. Keep working on usable parts. A link, repo or rough clip can be enough to begin.
 
@@ -96,6 +96,8 @@ Move proof earlier for a scrolling audience or a proof-heavy rubric. Delay the n
 - End the scene on the answer. Where the action needs explanation, hold or replay it. Avoid a new feature in the final seconds. Design a cover that works at phone size using one recognisable object and a short unresolved question or outcome.
 
 ## 4. Record and edit
+
+Use this part when you film or edit by hand. To have an agent record a working app, hand the approved script to [Goated Demo](../goated-demo/SKILL.md).
 
 **Plan a recording session.** Group shots by setup so the same login, prop or demo state can be captured together. Give each clip a name, initial state, exact action, expected visible result, reset step and any detail to hide. Mark existing clips with source in/out times. Hold steady for a second or two before and after the action. Include a fallback take for a risky live step.
 

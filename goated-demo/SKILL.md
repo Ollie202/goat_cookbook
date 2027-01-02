@@ -5,15 +5,15 @@ description: Use when recording, voicing, joining or resuming a demo video of a 
 
 # Goated Demo
 
-**Version 1.1 · 1 January 2027**
+**Version 1.2 · 2 January 2027**
 
 > Show the real app doing the one thing, at a speed a stranger can follow.
 
-[Goated Presentation](../goated-presentation/SKILL.md) finds the story and writes the words. This gets it recorded, voiced and joined into one MP4. You need an app that already works.
+[Goated Script](../goated-script/SKILL.md) finds the story and writes the words. This takes that script and gets it recorded, voiced and joined into one MP4. You need an app that already works.
 
 **Paste this in your project**
 
-> Use Goated Demo on this app. The demo is for [hackathon or audience], the limit is [length], and the rules are at [link]. Write the script first and stop so I can read it. Once I say yes, make the voice, record the scenes, tell me which clips I need to record myself, and join everything into one MP4.
+> Use Goated Demo on this app. The demo is for [hackathon or audience], the limit is [length], and the rules are at [link]. Start from my Goated Script, or write a short one if I don't have one. Show me the script and wait for my yes. Then make the voice, record the scenes, tell me which clips I need to record myself, and join everything into one MP4.
 
 **Coming back to it**
 
@@ -58,17 +58,19 @@ Number everything by scene. That's how anyone can see what's missing and redo on
 
 **What the voice costs.** On 1 January 2027, [Cartesia's free plan](https://cartesia.ai/pricing) gave 20,000 credits a month, about 27 minutes of speech, with no commercial use. The $5 plan allows commercial use. One character is one credit. Your own voice is free.
 
-## 3. Write the script, then stop
+## 3. Get the script approved
 
-Read the hackathon's rules for length, format and anything the video must show. With no limit given, aim for about two minutes.
+Read the hackathon's rules for length, format and anything the video must show.
 
-Go in this order: the problem, the main action, the proof. Write one row per scene.
+**Coming from Goated Script?** Keep its story, order and words. Split it into scenes and save them in `demo/script.md`, one row each. Leave the post and the short cut out.
+
+**No script yet?** Write a short one in this order: the problem, the main action, the proof. With no limit given, aim for about two minutes.
 
 | Scene | On screen | Exact words | Recorded by | Must be visible at the end |
 |---|---|---|---|---|
 | 01 | | | | |
 
-Run through the actions in the real app while writing, so every button and result in the script exists. Then show it to the builder and wait for a yes.
+Run through the actions in the real app first, so every button and result in the script exists. If something has to change to match the app, point it out. Then show the builder the scenes and wait for a yes, even if the script was approved before.
 
 **Builder, read it out loud.** Cut any line you wouldn't say. Check that it sells the one thing, and that every claim is something the video shows.
 
